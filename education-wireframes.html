@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Education Wireframes v2 — 5 Brand-New Kinetic Ideas | SS Santhosh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --paper: #ffffff;
+      --ink: #111318;
+      --muted: #646c7d;
+      --faint: #98a0af;
+      --line: #e4e8f0;
+      --accent: #ff5416;
+      --accent-soft: #fff4ee;
+      --accent-border: #ffd0bc;
+      --green: #059669;
+      --green-soft: #ecfdf5;
+      --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+      font-family: var(--font-sans); -webkit-font-smoothing: antialiased;
+    }
+    button, a { font-family: inherit; }
+
+    /* Top Sticky Bar */
+    .topbar {
+      position: sticky; top: 0; z-index: 50;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 13px 26px; background: rgba(255,255,255,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-dot {
+      width: 34px; height: 34px; border-radius: 10px; background: var(--accent); color: #fff;
+      font-weight: 800; font-size: 16px; display: grid; place-items: center;
+    }
+    .brand h1 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .controls { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
+    .ctrl-btn {
+      height: 33px; padding: 0 12px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+      font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
+      display: inline-flex; align-items: center; gap: 5px;
+      transition: border-color 0.16s ease, color 0.16s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+    .wrap {
+      max-width: 1260px; margin: 26px auto 90px; padding: 0 22px;
+      display: flex; flex-direction: column; gap: 32px;
+    }
+
+    .opt-card {
+      background: var(--paper); border: 1.5px solid var(--line); border-radius: 28px;
+      padding: 28px 34px 36px; box-shadow: 0 18px 46px rgba(17,19,24,0.045);
+      scroll-margin-top: 86px;
+    }
+    .opt-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding-bottom: 18px; margin-bottom: 24px; border-bottom: 1px solid #f0f2f6;
+    }
+    .opt-kicker {
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      color: var(--accent); text-transform: uppercase; letter-spacing: 0.05em;
+    }
+    .opt-title { margin: 4px 0 3px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+    .opt-desc { margin: 0; font-size: 13px; color: var(--muted); }
+    .action-btn {
+      height: 34px; padding: 0 14px; border-radius: 999px;
+      border: 1.5px solid var(--accent-border); background: var(--accent-soft);
+      color: var(--accent); font-family: var(--font-mono); font-size: 11.5px; font-weight: 700;
+      cursor: pointer; transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .action-btn:hover { background: #ffe5d8; transform: translateY(-1px); }
+
+    .sec-h {
+      margin: 0 0 22px; font-family: var(--font-mono);
+      font-size: 26px; font-weight: 700; letter-spacing: -0.03em;
+    }
+    .sec-h .ln { color: var(--faint); font-size: 15px; margin-right: 7px; }
+    .sec-h .ac { color: var(--accent); }
+
+    .tag {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 4px 10px; border-radius: 999px;
+      font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
+      background: #eef2ff; color: #3730a3;
+    }
+    .tag.is-orange { background: var(--accent-soft); color: var(--accent); }
+    .tag.is-green { background: var(--green-soft); color: var(--green); }
+    .tag.is-slate { background: #f1f5f9; color: #475569; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 5px 11px; border-radius: 999px;
+      border: 1px solid #e3e7f0; background: #fff;
+      font-family: var(--font-mono); font-size: 11.5px; font-weight: 600; color: #242a36;
+    }
+    .copy-chip {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 6px 12px; border-radius: 999px;
+      border: 1px solid #b9ecd4; background: #fff; color: var(--green);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .copy-chip:hover { background: var(--green-soft); }
+
+    /* ================================================================
+       OPTION 01: 3D FANNED WALLET CARD DECK
+       ================================================================ */
+    .deck-layout {
+      display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(240px, 0.65fr);
+      gap: 32px; align-items: center; min-height: 360px;
+    }
+    .deck-stage {
+      position: relative; height: 340px; perspective: 1200px;
+      display: grid; place-items: center;
+    }
+    .deck-card {
+      position: absolute;
+      width: min(500px, 92%); min-height: 270px;
+      padding: 28px 30px; border-radius: 24px;
+      background: #fff; border: 1.5px solid #e2e6ef;
+      box-shadow: 0 24px 52px rgba(17,19,24,0.1);
+      cursor: pointer;
+      display: flex; flex-direction: column; justify-content: space-between;
+      transition: transform 0.62s cubic-bezier(0.22, 1.18, 0.36, 1), opacity 0.45s ease, box-shadow 0.4s ease, border-color 0.3s ease;
+    }
+    .deck-card.is-orange { border-color: var(--accent-border); background: linear-gradient(145deg, #fff5ef 0%, #fff 55%); }
+    .deck-card.is-green { border-color: #bee8d5; background: linear-gradient(145deg, #f2fcf7 0%, #fff 60%); }
+    .deck-card h3 { margin: 10px 0 5px; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+    .deck-card .meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .deck-card p { margin: 0; font-size: 14px; line-height: 1.58; color: #343b49; }
+
+    .deck-controls { display: flex; flex-direction: column; gap: 10px; }
+    .deck-nav-btn {
+      width: 100%; text-align: left; padding: 13px 16px;
+      border-radius: 14px; border: 1.5px solid #eaedf4; background: #fafbfd;
+      cursor: pointer; transition: all 0.22s ease;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .deck-nav-btn strong { font-size: 14px; color: var(--ink); display: block; }
+    .deck-nav-btn span { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+    .deck-nav-btn.is-active {
+      background: var(--accent-soft); border-color: var(--accent-border);
+      transform: translateX(6px);
+    }
+    .deck-nav-btn.is-active strong { color: var(--accent); }
+
+    /* ================================================================
+       OPTION 02: LIVE TYPEWRITER CODE TERMINAL (education.py)
+       ================================================================ */
+    .term-box {
+      border-radius: 22px; border: 1.5px solid #d5dbe6;
+      background: #ffffff;
+      box-shadow: 0 20px 44px rgba(17,19,24,0.06);
+      overflow: hidden;
+    }
+    .term-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 18px; background: #f7f8fb; border-bottom: 1px solid #e7ebf2;
+    }
+    .term-dots { display: flex; gap: 7px; align-items: center; }
+    .term-dots i { width: 11px; height: 11px; border-radius: 999px; display: block; }
+    .term-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .term-tab {
+      padding: 5px 12px; border-radius: 999px; border: 1px solid #e1e6ef;
+      background: #fff; font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      color: var(--muted); cursor: pointer; transition: all 0.16s ease;
+    }
+    .term-tab:hover { border-color: var(--accent); color: var(--accent); }
+    .term-tab.is-active { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .term-body {
+      padding: 26px 28px; font-family: var(--font-mono); min-height: 250px;
+    }
+    .term-cmd {
+      font-size: 14px; font-weight: 700; color: var(--ink);
+      display: flex; align-items: center; gap: 8px; margin-bottom: 18px;
+      min-height: 24px;
+    }
+    .term-prompt { color: var(--accent); }
+    .caret {
+      display: inline-block; width: 9px; height: 18px; background: var(--accent);
+      border-radius: 2px; animation: blinkCaret 0.9s steps(1) infinite;
+    }
+    @keyframes blinkCaret { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+
+    .term-out {
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .term-line {
+      padding: 12px 16px; border-radius: 12px; background: #fafbfd;
+      border-left: 3.5px solid var(--accent);
+      font-size: 13px; line-height: 1.5; color: #262c38;
+      opacity: 0; transform: translateX(-14px);
+      animation: lineSlide 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .term-line.is-green { border-left-color: #10b981; background: #f4fcf8; }
+    .term-line b { color: var(--accent); }
+    .term-line.is-green b { color: var(--green); }
+    @keyframes lineSlide { to { opacity: 1; transform: translateX(0); } }
+
+    /* ================================================================
+       OPTION 03: EXPANDING ACCORDION CURTAIN SPLIT PANELS
+       ================================================================ */
+    .curtain-row {
+      display: flex; gap: 12px; height: 340px; align-items: stretch;
+    }
+    .curtain-panel {
+      position: relative; overflow: hidden;
+      flex: 0.72; min-width: 78px;
+      border-radius: 22px; border: 1.5px solid #e2e6ef;
+      background: #fafbfd; cursor: pointer;
+      display: flex; flex-direction: column; justify-content: flex-end;
+      padding: 24px;
+      transition: flex 0.6s cubic-bezier(0.22, 1, 0.36, 1), background 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease;
+    }
+    .curtain-panel.is-open {
+      flex: 4;
+      background: linear-gradient(150deg, #fff6f1 0%, #fff 60%);
+      border-color: var(--accent-border);
+      box-shadow: 0 20px 44px rgba(255,84,22,0.1);
+    }
+    .curtain-panel[data-c="cert"].is-open {
+      background: linear-gradient(150deg, #f2fcf7 0%, #fff 65%);
+      border-color: #bcead5;
+      box-shadow: 0 20px 44px rgba(5,150,105,0.09);
+    }
+    .curtain-collapsed {
+      position: absolute; inset: 0;
+      display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+      padding: 22px 10px;
+      transition: opacity 0.2s ease;
+    }
+    .curtain-panel.is-open .curtain-collapsed { opacity: 0; pointer-events: none; }
+    .curtain-vert {
+      writing-mode: vertical-rl; transform: rotate(180deg);
+      font-family: var(--font-mono); font-size: 13px; font-weight: 700; color: var(--ink);
+      letter-spacing: 0.02em;
+    }
+    .curtain-year-v { font-family: var(--font-mono); font-size: 10.5px; color: var(--accent); font-weight: 700; }
+
+    .curtain-content {
+      opacity: 0; transform: translateY(18px);
+      transition: opacity 0.28s ease 0s, transform 0.36s cubic-bezier(0.22,1,0.36,1) 0s;
+      max-width: 480px;
+    }
+    .curtain-panel.is-open .curtain-content {
+      opacity: 1; transform: translateY(0);
+      transition-delay: 0.18s;
+    }
+    .curtain-content h3 { margin: 12px 0 6px; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .curtain-content .meta { font-family: var(--font-mono); font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .curtain-content p { margin: 0 0 12px; font-size: 14px; line-height: 1.6; color: #343b49; }
+
+    /* ================================================================
+       OPTION 04: KINETIC EDITORIAL ROWS + MOUSE-FOLLOWING PREVIEW
+       ================================================================ */
+    .kinetic-stage {
+      position: relative;
+      padding: 8px 0;
+    }
+    .k-row {
+      position: relative;
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 12px;
+      padding: 24px 12px;
+      border-bottom: 1px solid #e9edf4;
+      cursor: pointer; overflow: hidden;
+      transition: padding-left 0.3s cubic-bezier(0.22,1,0.36,1), background 0.2s ease;
+    }
+    .k-row:first-child { border-top: 1px solid #e9edf4; }
+    .k-row:hover { padding-left: 26px; background: #fff9f6; }
+    .k-title {
+      font-size: clamp(22px, 3vw, 34px); font-weight: 800; letter-spacing: -0.03em;
+      color: var(--ink); transition: color 0.22s ease;
+      display: block;
+    }
+    .opt-04.is-play .k-title {
+      animation: unmaskUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+      animation-delay: calc(var(--ki, 0) * 90ms);
+    }
+    @keyframes unmaskUp {
+      from { transform: translateY(115%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .k-row:hover .k-title { color: var(--accent); }
+    .k-meta { font-family: var(--font-mono); font-size: 13px; font-weight: 600; color: var(--muted); }
+    .k-sub { width: 100%; font-size: 13.5px; color: var(--muted); max-height: 0; overflow: hidden; transition: max-height 0.32s ease, margin-top 0.32s ease; }
+    .k-row:hover .k-sub { max-height: 80px; margin-top: 4px; }
+
+    .float-preview {
+      position: absolute; z-index: 20; pointer-events: none;
+      width: 260px; padding: 16px 18px; border-radius: 18px;
+      background: #fff; border: 1.5px solid var(--accent-border);
+      box-shadow: 0 22px 48px rgba(255,84,22,0.18), 0 8px 18px rgba(17,19,24,0.08);
+      opacity: 0; transform: translate(-50%, -115%) scale(0.9);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .float-preview.is-show { opacity: 1; transform: translate(-50%, -115%) scale(1); }
+    .float-preview strong { display: block; font-size: 14px; color: var(--ink); margin-bottom: 4px; }
+    .float-preview span { font-family: var(--font-mono); font-size: 11px; color: var(--accent); font-weight: 700; display: block; margin-bottom: 6px; }
+    .float-preview p { margin: 0; font-size: 12px; color: #3c4352; line-height: 1.45; }
+
+    /* ================================================================
+       OPTION 05: INTERACTIVE DRAGGABLE PINBOARD + LIVE ORANGE THREAD
+       ================================================================ */
+    .pinboard {
+      position: relative;
+      height: 410px;
+      border-radius: 24px;
+      border: 1.5px dashed #dce2ed;
+      background: radial-gradient(#e5e9f2 1px, transparent 1px) 0 0 / 24px 24px, #fcfdff;
+      overflow: hidden;
+      touch-action: none;
+      user-select: none;
+    }
+    .thread-svg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      pointer-events: none; z-index: 1;
+    }
+    .thread-path {
+      fill: none; stroke: var(--accent); stroke-width: 2.5;
+      stroke-dasharray: 8 7;
+      animation: threadFlow 14s linear infinite;
+    }
+    @keyframes threadFlow { to { stroke-dashoffset: -240; } }
+
+    .pin-note {
+      position: absolute; z-index: 4;
+      width: 240px; padding: 18px 18px 16px;
+      border-radius: 16px; background: #fff;
+      border: 1.5px solid #e2e6ef;
+      box-shadow: 0 16px 34px rgba(17,19,24,0.1);
+      cursor: grab;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .pin-note:hover { border-color: var(--accent-border); box-shadow: 0 22px 44px rgba(255,84,22,0.16); }
+    .pin-note.is-drag { cursor: grabbing; z-index: 12; box-shadow: 0 28px 54px rgba(17,19,24,0.18); }
+    .pin-dot {
+      position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+      width: 16px; height: 16px; border-radius: 999px;
+      background: var(--accent); border: 3px solid #fff;
+      box-shadow: 0 4px 10px rgba(255,84,22,0.4);
+    }
+    .pin-note.is-cert .pin-dot { background: #10b981; box-shadow: 0 4px 10px rgba(16,185,129,0.4); }
+    .pin-note h4 { margin: 8px 0 4px; font-size: 15px; font-weight: 800; line-height: 1.25; }
+    .pin-note p { margin: 0; font-size: 12.2px; color: #3c4352; line-height: 1.48; }
+    .pin-note .p-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); margin-top: 6px; }
+
+    .toast {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%);
+      padding: 10px 18px; border-radius: 999px; background: var(--ink); color: #fff;
+      font-family: var(--font-mono); font-size: 12px; z-index: 90;
+    }
+
+    @media (max-width: 960px) {
+      .deck-layout { grid-template-columns: 1fr; }
+      .curtain-row { flex-direction: column; height: auto; }
+      .curtain-panel { min-height: 64px; flex: none; }
+      .curtain-collapsed { flex-direction: row; padding: 14px 18px; }
+      .curtain-vert { writing-mode: horizontal-tb; transform: none; }
+      .pinboard { height: 520px; }
+      .pin-note { width: 196px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .caret, .thread-path, .k-title, .term-line { animation: none !important; opacity: 1 !important; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot">S</div>
+      <div>
+        <h1>Education Wireframes v2 — 5 Brand-New Ideas</h1>
+        <p>Zero timelines · Zero gauges · Zero bento grids · Real interactive motion</p>
+      </div>
+    </div>
+    <nav class="controls" aria-label="Jump to wireframe">
+      <a href="#opt-01" class="ctrl-btn">01 3D Deck</a>
+      <a href="#opt-02" class="ctrl-btn">02 Live Code</a>
+      <a href="#opt-03" class="ctrl-btn">03 Curtains</a>
+      <a href="#opt-04" class="ctrl-btn">04 Kinetic Type</a>
+      <a href="#opt-05" class="ctrl-btn">05 Pinboard</a>
+      <a href="index.html#education" class="ctrl-btn">Live Site</a>
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <!-- ==================== 01: 3D FANNED CARD DECK ==================== -->
+    <section class="opt-card" id="opt-01">
+      <div class="opt-head">
+        <div>
+          <span class="opt-kicker">Method 01 · Tactile 3D Motion</span>
+          <h2 class="opt-title">3D Fanned Card Deck (Pull to Front)</h2>
+          <p class="opt-desc">Click any card or right-side button—it springs forward in 3D while the rest fan cleanly behind it.</p>
+        </div>
+        <button type="button" class="action-btn" id="deck-next-btn">Next Card →</button>
+      </div>
+      <h3 class="sec-h"><span class="ln">05</span>&lt; <span class="ac">Education</span> &gt;</h3>
+
+      <div class="deck-layout">
+        <div class="deck-stage" id="deck-stage">
+          <article class="deck-card is-orange" data-deck="0">
+            <div>
+              <span class="tag is-orange">2022 – 2026 · CGPA 7.8</span>
+              <h3>B.Tech in Artificial Intelligence &amp; Data Science</h3>
+              <div class="meta">VSB Engineering College, Karur</div>
+            </div>
+            <p>Core foundation in AI, Machine Learning, Deep Learning, Data Structures, Algorithms, Object-Oriented Programming, and database integration.</p>
+          </article>
+
+          <article class="deck-card is-green" data-deck="1">
+            <div>
+              <span class="tag is-green">Certification · Jun 2026</span>
+              <h3>Intelligent by Design: Build an AI Agent</h3>
+              <div class="meta">IBM SkillsBuild Student Ambassador Program</div>
+            </div>
+            <div>
+              <p style="margin-bottom:12px;">AI agent architecture, prompt engineering, LLM apps, autonomous tool workflows, RAG concepts, and responsible AI.</p>
+              <button type="button" class="copy-chip" data-copy="ALM-COURSE_3946359">ID: ALM-COURSE_3946359 · Copy</button>
+            </div>
+          </article>
+
+          <article class="deck-card" data-deck="2">
+            <div>
+              <span class="tag">2020 – 2022</span>
+              <h3>Higher Secondary Education</h3>
+              <div class="meta">Sri Vidya Mandir Matriculation Higher Secondary School</div>
+            </div>
+            <p>Completed higher secondary schooling prior to pursuing B.Tech in Artificial Intelligence and Data Science.</p>
+          </article>
+
+          <article class="deck-card" data-deck="3">
+            <div>
+              <span class="tag is-slate">Languages Spoken</span>
+              <h3>English, Tamil &amp; Telugu</h3>
+              <div class="meta">Fluent across technical &amp; regional teams</div>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;">
+              <span class="pill">English</span>
+              <span class="pill">Tamil</span>
+              <span class="pill">Telugu</span>
+            </div>
+          </article>
+        </div>
+
+        <div class="deck-controls" id="deck-controls">
+          <button type="button" class="deck-nav-btn is-active" data-pick="0">
+            <div><strong>B.Tech AI &amp; DS</strong><span>2022 – 2026 · 7.8 CGPA</span></div>
+            <span>→</span>
+          </button>
+          <button type="button" class="deck-nav-btn" data-pick="1">
+            <div><strong>IBM AI Agent Cert</strong><span>Jun 2026 · SkillsBuild</span></div>
+            <span>→</span>
+          </button>
+          <button type="button" class="deck-nav-btn" data-pick="2">
+            <div><strong>Higher Secondary</strong><span>2020 – 2022</span></div>
+            <span>→</span>
+          </button>
+          <button type="button" class="deck-nav-btn" data-pick="3">
+            <div><strong>Languages</strong><span>English · Tamil · Telugu</span></div>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 02: LIVE TYPEWRITER CODE TERMINAL ==================== -->
+    <section class="opt-card" id="opt-02">
+      <div class="opt-head">
+        <div>
+          <span class="opt-kicker">Method 02 · Matches Your Home Code Card</span>
+          <h2 class="opt-title">Live Typewriter Runner (`education.py`)</h2>
+          <p class="opt-desc">Commands type out letter by letter with a blinking orange cursor and slide out crisp result lines below.</p>
+        </div>
+        <button type="button" class="action-btn" id="term-replay-btn">↻ Re-run</button>
+      </div>
+      <h3 class="sec-h"><span class="ln">05</span>&lt; <span class="ac">Education</span> &gt;</h3>
+
+      <div class="term-box">
+        <div class="term-bar">
+          <div class="term-dots" aria-hidden="true">
+            <i style="background:#ff5f57"></i>
+            <i style="background:#febc2e"></i>
+            <i style="background:#28c840"></i>
+            <span style="margin-left:8px;font-family:var(--font-mono);font-size:11.5px;color:var(--muted);">education.py</span>
+          </div>
+          <div class="term-tabs" role="tablist">
+            <button type="button" class="term-tab is-active" data-cmd="all">run_all()</button>
+            <button type="button" class="term-tab" data-cmd="degree">degree()</button>
+            <button type="button" class="term-tab" data-cmd="cert">ibm_cert()</button>
+            <button type="button" class="term-tab" data-cmd="school">school()</button>
+            <button type="button" class="term-tab" data-cmd="langs">languages()</button>
+          </div>
+        </div>
+        <div class="term-body">
+          <div class="term-cmd"><span class="term-prompt">$</span><span id="term-typed"></span><span class="caret" aria-hidden="true"></span></div>
+          <div class="term-out" id="term-out"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 03: EXPANDING ACCORDION CURTAIN PANELS ==================== -->
+    <section class="opt-card" id="opt-03">
+      <div class="opt-head">
+        <div>
+          <span class="opt-kicker">Method 03 · Luxury Smooth Motion</span>
+          <h2 class="opt-title">Expanding Accordion Curtain Panels</h2>
+          <p class="opt-desc">Hover or click any vertical strip—it opens smoothly wide while the other strips slim down gracefully.</p>
+        </div>
+        <button type="button" class="action-btn" id="curtain-next-btn">Slide Next →</button>
+      </div>
+      <h3 class="sec-h"><span class="ln">05</span>&lt; <span class="ac">Education</span> &gt;</h3>
+
+      <div class="curtain-row" id="curtain-row">
+        <article class="curtain-panel is-open" data-c="btech">
+          <div class="curtain-collapsed">
+            <span class="curtain-year-v">2022–26</span>
+            <span class="curtain-vert">B.Tech AI &amp; DS</span>
+          </div>
+          <div class="curtain-content">
+            <span class="tag is-orange">2022 – 2026 · CGPA 7.8</span>
+            <h3>B.Tech in Artificial Intelligence &amp; Data Science</h3>
+            <div class="meta">VSB Engineering College, Karur</div>
+            <p>Strong foundation in Artificial Intelligence, Machine Learning, Deep Learning, Data Structures, Algorithms, OOP, and database integration.</p>
+          </div>
+        </article>
+
+        <article class="curtain-panel" data-c="cert">
+          <div class="curtain-collapsed">
+            <span class="curtain-year-v" style="color:#059669;">JUN 26</span>
+            <span class="curtain-vert">IBM AI Agent</span>
+          </div>
+          <div class="curtain-content">
+            <span class="tag is-green">Certification · Issued Jun 2026</span>
+            <h3>Intelligent by Design: Build an AI Agent</h3>
+            <div class="meta">IBM SkillsBuild Student Ambassador Program</div>
+            <p>Agent architecture, prompt engineering, LLM apps, autonomous tool workflows, RAG concepts &amp; responsible AI.</p>
+            <button type="button" class="copy-chip" data-copy="ALM-COURSE_3946359">ID: ALM-COURSE_3946359 · Copy</button>
+          </div>
+        </article>
+
+        <article class="curtain-panel" data-c="school">
+          <div class="curtain-collapsed">
+            <span class="curtain-year-v">2020–22</span>
+            <span class="curtain-vert">Higher Sec</span>
+          </div>
+          <div class="curtain-content">
+            <span class="tag">2020 – 2022</span>
+            <h3>Higher Secondary Education</h3>
+            <div class="meta">Sri Vidya Mandir Matriculation Higher Secondary School</div>
+            <p>Completed higher secondary schooling prior to B.Tech in Artificial Intelligence and Data Science.</p>
+          </div>
+        </article>
+
+        <article class="curtain-panel" data-c="langs">
+          <div class="curtain-collapsed">
+            <span class="curtain-year-v">3</span>
+            <span class="curtain-vert">Languages</span>
+          </div>
+          <div class="curtain-content">
+            <span class="tag is-slate">Communication</span>
+            <h3>Languages Spoken</h3>
+            <div class="meta">Fluent across regional &amp; engineering teams</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+              <span class="pill">English</span>
+              <span class="pill">Tamil</span>
+              <span class="pill">Telugu</span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 04: KINETIC EDITORIAL ROWS + FLOATING PREVIEW ==================== -->
+    <section class="opt-card opt-04 is-play" id="opt-04">
+      <div class="opt-head">
+        <div>
+          <span class="opt-kicker">Method 04 · Minimal Awwwards Magazine</span>
+          <h2 class="opt-title">Big Kinetic Rows + Floating Hover Card</h2>
+          <p class="opt-desc">No boxes—just bold type masking up on load. Glide your mouse over any row to float a live detail card beside your cursor.</p>
+        </div>
+        <button type="button" class="action-btn" id="kinetic-replay-btn">↻ Replay</button>
+      </div>
+      <h3 class="sec-h"><span class="ln">05</span>&lt; <span class="ac">Education</span> &gt;</h3>
+
+      <div class="kinetic-stage" id="kinetic-stage">
+        <div class="k-row" style="--ki:0" data-p-title="VSB Engineering College, Karur" data-p-tag="2022 – 2026 · CGPA 7.8" data-p-copy="AI, Machine Learning, Deep Learning, DSA, Algorithms, OOP &amp; database integration.">
+          <span class="k-title">B.Tech AI &amp; Data Science</span>
+          <span class="k-meta">2022 – 2026 · 7.8</span>
+          <span class="k-sub">VSB Engineering College, Karur · AI, ML, DL, DSA, Algorithms, OOP &amp; databases.</span>
+        </div>
+        <div class="k-row" style="--ki:1" data-p-title="IBM SkillsBuild Program" data-p-tag="Issued Jun 2026 · ID: ALM-COURSE_3946359" data-p-copy="AI agent architecture, prompt engineering, LLM apps, tool workflows &amp; RAG concepts.">
+          <span class="k-title">Build an AI Agent — IBM</span>
+          <span class="k-meta">Jun 2026 · Cert</span>
+          <span class="k-sub">Intelligent by Design · Credential ID: ALM-COURSE_3946359</span>
+        </div>
+        <div class="k-row" style="--ki:2" data-p-title="Sri Vidya Mandir School" data-p-tag="2020 – 2022" data-p-copy="Higher Secondary Education completed prior to engineering studies.">
+          <span class="k-title">Higher Secondary School</span>
+          <span class="k-meta">2020 – 2022</span>
+          <span class="k-sub">Sri Vidya Mandir Matriculation Higher Secondary School</span>
+        </div>
+        <div class="k-row" style="--ki:3" data-p-title="Languages Spoken" data-p-tag="3 Languages" data-p-copy="Fluent across English, Tamil, and Telugu for technical and team collaboration.">
+          <span class="k-title">English · Tamil · Telugu</span>
+          <span class="k-meta">Languages</span>
+          <span class="k-sub">Clear communication across technical &amp; regional teams.</span>
+        </div>
+
+        <div class="float-preview" id="float-preview" aria-hidden="true">
+          <span id="fp-tag"></span>
+          <strong id="fp-title"></strong>
+          <p id="fp-copy"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 05: INTERACTIVE DRAGGABLE PINBOARD ==================== -->
+    <section class="opt-card" id="opt-05">
+      <div class="opt-head">
+        <div>
+          <span class="opt-kicker">Method 05 · Interactive Like Your Home Page</span>
+          <h2 class="opt-title">Draggable Pinboard with Live Moving Orange Thread</h2>
+          <p class="opt-desc">Drag any card around the board—the animated dashed orange thread stretches live to keep every milestone linked!</p>
+        </div>
+        <button type="button" class="action-btn" id="pin-reset-btn">↺ Reset Pins</button>
+      </div>
+      <h3 class="sec-h"><span class="ln">05</span>&lt; <span class="ac">Education</span> &gt;</h3>
+
+      <div class="pinboard" id="pinboard">
+        <svg class="thread-svg" id="thread-svg"><path class="thread-path" id="thread-path" d="" /></svg>
+
+        <article class="pin-note" data-pin="0" style="left:4%;top:36px;transform:rotate(-2.5deg);">
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span class="tag">2020 – 2022</span>
+          <h4>Higher Secondary</h4>
+          <p>Sri Vidya Mandir Matriculation Higher Secondary School.</p>
+        </article>
+
+        <article class="pin-note" data-pin="1" style="left:28%;top:128px;transform:rotate(1.8deg);border-color:#ffd0bc;">
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span class="tag is-orange">2022 – 2026 · 7.8 CGPA</span>
+          <h4>B.Tech AI &amp; Data Science</h4>
+          <p>VSB Engineering College, Karur. AI, ML, DL, DSA, OOP &amp; DBs.</p>
+        </article>
+
+        <article class="pin-note is-cert" data-pin="2" style="left:54%;top:38px;transform:rotate(-1.6deg);border-color:#bde8d4;">
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span class="tag is-green">Jun 2026 · IBM Cert</span>
+          <h4>Build an AI Agent</h4>
+          <p>Intelligent by Design · IBM SkillsBuild Ambassador.</p>
+          <div class="p-meta">ALM-COURSE_3946359</div>
+        </article>
+
+        <article class="pin-note" data-pin="3" style="left:72%;top:198px;transform:rotate(2.2deg);">
+          <span class="pin-dot" aria-hidden="true"></span>
+          <span class="tag is-slate">Languages</span>
+          <h4>English · Tamil · Telugu</h4>
+          <p>Drag any card to pull the thread!</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" hidden>Copied!</div>
+
+  <script>
+    const toast = document.getElementById("toast");
+    let toastTimer = null;
+    function showToast(msg) {
+      toast.textContent = msg; toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; }, 2000);
+    }
+    document.querySelectorAll("[data-copy]").forEach((b) => {
+      b.addEventListener("click", async (e) => {
+        e.stopPropagation();
+        try { await navigator.clipboard.writeText(b.dataset.copy); } catch {}
+        showToast(`Copied: ${b.dataset.copy}`);
+      });
+    });
+
+    /* ---------- 01: 3D Fanned Card Deck ---------- */
+    const deckCards = Array.from(document.querySelectorAll("[data-deck]"));
+    const deckBtns = Array.from(document.querySelectorAll("[data-pick]"));
+    let deckIdx = 0;
+
+    function layoutDeck(active) {
+      deckIdx = active;
+      const n = deckCards.length;
+      deckCards.forEach((card, i) => {
+        const offset = (i - active + n) % n;
+        if (offset === 0) {
+          card.style.transform = "translate3d(0px, -6px, 40px) rotateZ(0deg) scale(1)";
+          card.style.opacity = "1";
+          card.style.zIndex = "10";
+        } else if (offset === 1) {
+          card.style.transform = "translate3d(38px, 16px, 0px) rotateZ(4.5deg) scale(0.94)";
+          card.style.opacity = "0.9";
+          card.style.zIndex = "7";
+        } else if (offset === 2) {
+          card.style.transform = "translate3d(-36px, 24px, -30px) rotateZ(-4deg) scale(0.89)";
+          card.style.opacity = "0.75";
+          card.style.zIndex = "5";
+        } else {
+          card.style.transform = "translate3d(18px, 34px, -60px) rotateZ(2deg) scale(0.84)";
+          card.style.opacity = "0.55";
+          card.style.zIndex = "3";
+        }
+      });
+      deckBtns.forEach((b, i) => b.classList.toggle("is-active", i === active));
+    }
+    deckCards.forEach((c, i) => c.addEventListener("click", () => layoutDeck(i)));
+    deckBtns.forEach((b, i) => b.addEventListener("click", () => layoutDeck(i)));
+    document.getElementById("deck-next-btn").addEventListener("click", () => layoutDeck((deckIdx + 1) % deckCards.length));
+    layoutDeck(0);
+
+    /* ---------- 02: Live Typewriter Code Terminal ---------- */
+    const TERM_DATA = {
+      all: {
+        cmd: "python3 education.py --all",
+        lines: [
+          { html: "<b>degree</b>  → B.Tech in AI &amp; Data Science · VSB Engineering College, Karur (2022–2026) · <b>CGPA 7.8</b>" },
+          { html: "<b>cert</b>    → Intelligent by Design: Build an AI Agent · IBM SkillsBuild (Jun 2026) · ID: ALM-COURSE_3946359", green: true },
+          { html: "<b>school</b>  → Higher Secondary · Sri Vidya Mandir Matriculation HSS (2020–2022)" },
+          { html: "<b>langs</b>   → [English, Tamil, Telugu]" }
+        ]
+      },
+      degree: {
+        cmd: "python3 education.py --degree",
+        lines: [
+          { html: "<b>program</b> → B.Tech in Artificial Intelligence and Data Science" },
+          { html: "<b>college</b> → VSB Engineering College, Karur (2022 – 2026)" },
+          { html: "<b>cgpa</b>    → <b>7.8 / 10</b>" },
+          { html: "<b>focus</b>   → AI, ML, Deep Learning, DSA, Algorithms, OOP, Databases" }
+        ]
+      },
+      cert: {
+        cmd: "python3 education.py --cert",
+        lines: [
+          { html: "<b>title</b>   → Intelligent by Design: Build an AI Agent", green: true },
+          { html: "<b>issuer</b>  → IBM SkillsBuild Student Ambassador Program (Jun 2026)", green: true },
+          { html: "<b>id</b>      → ALM-COURSE_3946359", green: true },
+          { html: "<b>topics</b>  → AI agents, prompt engineering, LLMs, RAG, tool workflows", green: true }
+        ]
+      },
+      school: {
+        cmd: "python3 education.py --school",
+        lines: [
+          { html: "<b>level</b>   → Higher Secondary Education (2020 – 2022)" },
+          { html: "<b>school</b>  → Sri Vidya Mandir Matriculation Higher Secondary School" }
+        ]
+      },
+      langs: {
+        cmd: "python3 education.py --langs",
+        lines: [
+          { html: "<b>spoken</b>  → English · Tamil · Telugu" }
+        ]
+      }
+    };
+    const termTyped = document.getElementById("term-typed");
+    const termOut = document.getElementById("term-out");
+    const termTabs = Array.from(document.querySelectorAll(".term-tab"));
+    let activeCmd = "all";
+    let typeTimer = null;
+
+    function runTerm(key) {
+      activeCmd = key;
+      termTabs.forEach((t) => t.classList.toggle("is-active", t.dataset.cmd === key));
+      clearInterval(typeTimer);
+      const data = TERM_DATA[key];
+      termTyped.textContent = "";
+      termOut.innerHTML = "";
+      let i = 0;
+      typeTimer = setInterval(() => {
+        termTyped.textContent = data.cmd.slice(0, i + 1);
+        i += 1;
+        if (i >= data.cmd.length) {
+          clearInterval(typeTimer);
+          data.lines.forEach((ln, idx) => {
+            const div = document.createElement("div");
+            div.className = "term-line" + (ln.green ? " is-green" : "");
+            div.style.animationDelay = `${idx * 110}ms`;
+            div.innerHTML = ln.html;
+            termOut.appendChild(div);
+          });
+        }
+      }, 28);
+    }
+    termTabs.forEach((t) => t.addEventListener("click", () => runTerm(t.dataset.cmd)));
+    document.getElementById("term-replay-btn").addEventListener("click", () => runTerm(activeCmd));
+    runTerm("all");
+
+    /* ---------- 03: Expanding Accordion Curtain Panels ---------- */
+    const curtains = Array.from(document.querySelectorAll(".curtain-panel"));
+    let curtainIdx = 0;
+    function openCurtain(idx) {
+      curtainIdx = idx;
+      curtains.forEach((p, i) => p.classList.toggle("is-open", i === idx));
+    }
+    curtains.forEach((p, i) => {
+      p.addEventListener("click", () => openCurtain(i));
+      p.addEventListener("pointerenter", () => openCurtain(i));
+    });
+    document.getElementById("curtain-next-btn").addEventListener("click", () => openCurtain((curtainIdx + 1) % curtains.length));
+
+    /* ---------- 04: Kinetic Rows + Mouse-Following Preview ---------- */
+    const kStage = document.getElementById("kinetic-stage");
+    const fp = document.getElementById("float-preview");
+    const fpTag = document.getElementById("fp-tag");
+    const fpTitle = document.getElementById("fp-title");
+    const fpCopy = document.getElementById("fp-copy");
+    let fx = 0, fy = 0, tx = 0, ty = 0;
+
+    kStage.querySelectorAll(".k-row").forEach((row) => {
+      row.addEventListener("pointerenter", () => {
+        fpTag.textContent = row.dataset.pTag;
+        fpTitle.textContent = row.dataset.pTitle;
+        fpCopy.textContent = row.dataset.pCopy;
+        fp.classList.add("is-show");
+      });
+      row.addEventListener("pointermove", (e) => {
+        const r = kStage.getBoundingClientRect();
+        tx = Math.min(r.width - 140, Math.max(140, e.clientX - r.left));
+        ty = e.clientY - r.top;
+      });
+      row.addEventListener("pointerleave", () => fp.classList.remove("is-show"));
+    });
+    (function lerpPreview() {
+      fx += (tx - fx) * 0.18;
+      fy += (ty - fy) * 0.18;
+      fp.style.left = `${fx.toFixed(1)}px`;
+      fp.style.top = `${fy.toFixed(1)}px`;
+      requestAnimationFrame(lerpPreview);
+    })();
+    document.getElementById("kinetic-replay-btn").addEventListener("click", () => {
+      const s = document.getElementById("opt-04");
+      s.classList.remove("is-play"); void s.offsetWidth; s.classList.add("is-play");
+    });
+
+    /* ---------- 05: Draggable Pinboard + Live Moving Orange Thread ---------- */
+    const board = document.getElementById("pinboard");
+    const threadPath = document.getElementById("thread-path");
+    const pins = Array.from(board.querySelectorAll(".pin-note"));
+    const initPos = [
+      { left: "4%", top: "36px", rot: "-2.5deg" },
+      { left: "28%", top: "130px", rot: "1.8deg" },
+      { left: "54%", top: "38px", rot: "-1.6deg" },
+      { left: "72%", top: "196px", rot: "2.2deg" }
+    ];
+
+    function updateThread() {
+      const br = board.getBoundingClientRect();
+      const pts = pins.map((p) => {
+        const pr = p.getBoundingClientRect();
+        return { x: pr.left - br.left + pr.width / 2, y: pr.top - br.top + 4 };
+      });
+      if (pts.length < 2) return;
+      let d = `M ${pts[0].x.toFixed(1)} ${pts[0].y.toFixed(1)}`;
+      for (let i = 1; i < pts.length; i += 1) {
+        const mx = (pts[i - 1].x + pts[i].x) / 2;
+        d += ` C ${mx.toFixed(1)} ${pts[i - 1].y.toFixed(1)}, ${mx.toFixed(1)} ${pts[i].y.toFixed(1)}, ${pts[i].x.toFixed(1)} ${pts[i].y.toFixed(1)}`;
+      }
+      threadPath.setAttribute("d", d);
+    }
+
+    pins.forEach((pin) => {
+      let dragging = false, ox = 0, oy = 0;
+      pin.addEventListener("pointerdown", (e) => {
+        dragging = true;
+        pin.setPointerCapture(e.pointerId);
+        pin.classList.add("is-drag");
+        const pr = pin.getBoundingClientRect();
+        ox = e.clientX - pr.left;
+        oy = e.clientY - pr.top;
+      });
+      pin.addEventListener("pointermove", (e) => {
+        if (!dragging) return;
+        const br = board.getBoundingClientRect();
+        const x = Math.max(8, Math.min(br.width - pin.offsetWidth - 8, e.clientX - br.left - ox));
+        const y = Math.max(14, Math.min(br.height - pin.offsetHeight - 8, e.clientY - br.top - oy));
+        pin.style.left = `${x}px`;
+        pin.style.top = `${y}px`;
+        updateThread();
+      });
+      const stop = () => {
+        if (!dragging) return;
+        dragging = false;
+        pin.classList.remove("is-drag");
+      };
+      pin.addEventListener("pointerup", stop);
+      pin.addEventListener("pointercancel", stop);
+    });
+
+    document.getElementById("pin-reset-btn").addEventListener("click", () => {
+      pins.forEach((p, i) => {
+        p.style.left = initPos[i].left;
+        p.style.top = initPos[i].top;
+        p.style.transform = `rotate(${initPos[i].rot})`;
+      });
+      updateThread();
+    });
+    window.addEventListener("resize", updateThread);
+    setTimeout(updateThread, 60);
+  </script>
+</body>
+</html>

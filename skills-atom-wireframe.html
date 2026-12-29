@@ -1,0 +1,977 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skills Wireframe — Click-to-Convert Atom + Index | SS Santhosh</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f7fa;
+      --paper: #ffffff;
+      --ink: #111318;
+      --muted: #646c7d;
+      --faint: #98a0af;
+      --line: #e5e8ef;
+      --accent: #ff5416;
+      --accent-soft: #fff6f2;
+      --accent-border: #ffd1be;
+      --blue: #2563eb;
+      --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; cursor: pointer; }
+
+    /* Top Control Bar (Wireframe preview only) */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 26px;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-dot {
+      width: 34px; height: 34px; border-radius: 10px;
+      background: var(--accent); color: #fff;
+      font-weight: 800; font-size: 16px;
+      display: grid; place-items: center;
+    }
+    .brand h1 { margin: 0; font-size: 15.5px; font-weight: 700; letter-spacing: -0.02em; }
+    .brand p { margin: 0; font-family: var(--font-mono); font-size: 11px; color: var(--muted); }
+    .controls { display: flex; gap: 8px; flex-wrap: wrap; }
+    .ctrl-btn {
+      height: 34px; padding: 0 13px; border-radius: 999px;
+      border: 1.5px solid var(--line); background: #fff; color: var(--ink);
+      font-size: 12px; font-weight: 700; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 6px;
+      transition: border-color 0.16s ease, color 0.16s ease, background 0.16s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .ctrl-btn.is-on { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .ctrl-btn.is-accent {
+      background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);
+    }
+
+    .wrap {
+      max-width: 1340px;
+      margin: 22px auto 64px;
+      padding: 0 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .hint-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 18px;
+      border-radius: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .hint-bar strong { color: var(--ink); }
+    .status-pill {
+      display: inline-flex; align-items: center; gap: 7px;
+      padding: 5px 11px; border-radius: 999px;
+      background: #f5f7fb; border: 1px solid var(--line);
+      font-family: var(--font-mono); font-size: 11px; font-weight: 600; color: var(--ink);
+    }
+    .status-pill.is-filtered {
+      background: var(--accent-soft); border-color: var(--accent-border); color: var(--accent);
+    }
+    .status-dot { width: 7px; height: 7px; border-radius: 999px; background: var(--accent); }
+
+    /* Seamless White Stage Card */
+    .stage-card {
+      background: #fff;
+      border: 1.5px solid var(--line);
+      border-radius: 26px;
+      padding: 36px 40px 38px;
+      box-shadow: 0 18px 46px rgba(17, 19, 24, 0.045);
+    }
+
+    /* Section Header — matches uploaded mockup: "04 < Skills >" above Atom */
+    .sec-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .sec-h {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+    .sec-h .ln { color: var(--faint); font-size: 15px; font-weight: 600; }
+    .sec-h .ac { color: var(--accent); }
+
+    .mode-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 11px; color: var(--muted);
+    }
+    .reset-inline {
+      display: none;
+      height: 28px; padding: 0 11px; border-radius: 999px;
+      border: 1px solid var(--accent-border); background: var(--accent-soft);
+      color: var(--accent); font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+      transition: background 0.15s ease, transform 0.15s ease;
+    }
+    .reset-inline:hover { background: #ffe8de; transform: translateY(-1px); }
+    .reset-inline.is-shown { display: inline-flex; align-items: center; gap: 5px; }
+
+    /* Main Split: Atom LEFT · Index Rows RIGHT (matches mockup image!) */
+    .combo-grid {
+      display: grid;
+      grid-template-columns: 460px minmax(0, 1fr);
+      gap: 42px;
+      align-items: center;
+    }
+
+    /* ====== LEFT: Dynamic Rotating Atom ====== */
+    .atom-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .atom-box {
+      position: relative;
+      width: 452px;
+      height: 452px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .atom-core {
+      position: relative;
+      z-index: 8;
+      width: 92px;
+      height: 92px;
+      border-radius: 999px;
+      border: none;
+      background: linear-gradient(145deg, #ff6420 0%, #ff3d0d 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 6px;
+      box-shadow: 0 14px 36px rgba(255, 74, 20, 0.34), 0 0 0 0 rgba(255, 84, 22, 0.25);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .atom-core:hover {
+      transform: scale(1.06);
+      box-shadow: 0 18px 40px rgba(255, 74, 20, 0.42), 0 0 0 7px rgba(255, 84, 22, 0.14);
+    }
+    .atom-core strong {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 700;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+    }
+    .atom-core small {
+      font-family: var(--font-mono);
+      font-size: 8.5px;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-top: 3px;
+      line-height: 1.1;
+    }
+    .atom-core.is-resettable::after {
+      content: "↺";
+      position: absolute;
+      bottom: -8px;
+      width: 22px; height: 22px; border-radius: 999px;
+      background: #fff; color: var(--accent);
+      border: 1.5px solid var(--accent-border);
+      font-size: 11px; font-weight: 800;
+      display: grid; place-items: center;
+      box-shadow: 0 4px 10px rgba(17, 19, 24, 0.1);
+    }
+
+    .orbit-ring {
+      position: absolute;
+      z-index: 1;
+      border-radius: 999px;
+      border: 1.25px dashed #e2e6ef;
+      pointer-events: none;
+      transition: width 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  height 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+                  opacity 0.25s ease;
+    }
+    .orbit-ring:has(.planet-inner:hover) { z-index: 15; }
+    .orbit-ring.is-cw { animation: spinCW var(--dur, 26s) linear infinite; }
+    .orbit-ring.is-ccw { animation: spinCCW var(--dur, 34s) linear infinite; }
+
+    .atom-box.is-paused .orbit-ring,
+    .atom-box.is-paused .planet-inner {
+      animation-play-state: paused;
+    }
+
+    .planet {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 44px;
+      height: 44px;
+      margin: -22px;
+      pointer-events: auto;
+    }
+    .planet-pop {
+      width: 100%;
+      height: 100%;
+      animation: planetIn 0.38s cubic-bezier(0.22, 1.25, 0.36, 1) backwards;
+    }
+    .planet-inner {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: #fff;
+      border: 1.25px solid #eaedf4;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 7px 18px rgba(17, 19, 24, 0.08);
+      cursor: pointer;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, opacity 0.2s ease, transform 0.18s ease;
+    }
+    .planet-inner:hover { z-index: 20; }
+    .planet-inner svg { width: 24px; height: 24px; display: block; }
+    .orbit-ring.is-cw .planet-inner { animation: spinCCW var(--dur, 26s) linear infinite; }
+    .orbit-ring.is-ccw .planet-inner { animation: spinCW var(--dur, 34s) linear infinite; }
+
+    /* Small pill label shown under orbiting tiles when a category is selected (or on hover) */
+    .planet-tag {
+      position: absolute;
+      top: calc(100% + 5px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid #e6e9f1;
+      box-shadow: 0 4px 10px rgba(17, 19, 24, 0.07);
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.16s ease;
+    }
+    .atom-box.is-category-mode .planet-tag,
+    .planet-inner:hover .planet-tag {
+      opacity: 1;
+    }
+
+    /* Larger crisp tile in single-category mode */
+    .atom-box.is-category-mode .planet {
+      width: 50px;
+      height: 50px;
+      margin: -25px;
+    }
+    .atom-box.is-category-mode .planet-inner {
+      width: 50px;
+      height: 50px;
+      border-radius: 15px;
+      border-color: #ffd7c6;
+      box-shadow: 0 9px 22px rgba(255, 84, 22, 0.14), 0 4px 10px rgba(17, 19, 24, 0.06);
+    }
+    .atom-box.is-category-mode .planet-inner svg { width: 26px; height: 26px; }
+
+    /* Hover-preview dimming on default atom */
+    .atom-box.has-preview .planet-inner { opacity: 0.25; }
+    .atom-box.has-preview .planet-inner.is-lit,
+    .planet-inner:hover {
+      opacity: 1 !important;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 5px rgba(255, 84, 22, 0.18), 0 12px 24px rgba(255, 84, 22, 0.22) !important;
+      z-index: 12;
+    }
+
+    @keyframes spinCW { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    @keyframes spinCCW { from { transform: rotate(360deg); } to { transform: rotate(0deg); } }
+    @keyframes planetIn {
+      from { opacity: 0; transform: scale(0.35); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .atom-caption {
+      width: 100%;
+      max-width: 410px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: #fafbfd;
+      border: 1px solid #eceff5;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      line-height: 1.55;
+      color: var(--muted);
+      text-align: center;
+    }
+    .atom-caption strong { color: var(--ink); }
+
+    /* ====== RIGHT: Editorial Index Rows (matches uploaded mockup!) ====== */
+    .idx-panel {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .idx-row {
+      display: grid;
+      grid-template-columns: 34px 192px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 14px 16px;
+      border-bottom: 1px solid #f0f2f6;
+      border-radius: 0;
+      background: transparent;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.18s ease, border-radius 0.18s ease, transform 0.18s ease, border-color 0.18s ease;
+    }
+    .idx-row:first-child { border-top: 1px solid #f0f2f6; }
+    .idx-row:hover {
+      background: #fff9f6;
+      border-radius: 12px;
+      border-color: transparent;
+    }
+    .idx-row.is-active {
+      background: var(--accent-soft);
+      border-radius: 12px;
+      border-color: transparent;
+      transform: translateX(4px);
+    }
+    .idx-row:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+      border-radius: 12px;
+    }
+
+    .idx-num {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--faint);
+      transition: color 0.16s ease;
+    }
+    .idx-row:hover .idx-num,
+    .idx-row.is-active .idx-num {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .idx-label-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .idx-name {
+      font-size: 14.5px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .idx-count {
+      font-family: var(--font-mono);
+      font-size: 9.5px;
+      font-weight: 600;
+      color: var(--faint);
+    }
+    .idx-row.is-active .idx-count { color: var(--accent); }
+
+    .idx-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4.5px 10px 4.5px 7px;
+      border-radius: 999px;
+      border: 1px solid #e6e9f1;
+      background: #fff;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      font-weight: 600;
+      color: #252b37;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .chip-ico {
+      width: 15px;
+      height: 15px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .chip-ico svg { width: 15px; height: 15px; display: block; }
+    .idx-row.is-active .chip {
+      border-color: var(--accent-border);
+      box-shadow: 0 2px 6px rgba(255, 84, 22, 0.08);
+    }
+
+    /* Quick Spec Notes Strip */
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+    }
+    .spec-card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 15px 17px;
+    }
+    .spec-card h3 {
+      margin: 0 0 6px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--accent);
+    }
+    .spec-card p {
+      margin: 0;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+    .spec-card strong { color: var(--ink); }
+
+    /* Blueprint Mode */
+    body.wire-mode .atom-panel,
+    body.wire-mode .idx-panel {
+      outline: 1.5px dashed var(--blue);
+      outline-offset: 12px;
+      border-radius: 16px;
+      background: #f8faff;
+      position: relative;
+    }
+    body.wire-mode .atom-panel::before { content: "LEFT · DYNAMIC ROTATING ATOM"; }
+    body.wire-mode .idx-panel::before { content: "RIGHT · CLICKABLE CATEGORY INDEX (37 SKILLS)"; }
+    body.wire-mode .atom-panel::before,
+    body.wire-mode .idx-panel::before {
+      position: absolute; top: -24px; left: 0;
+      padding: 2px 8px; border-radius: 4px;
+      background: var(--blue); color: #fff;
+      font-family: var(--font-mono); font-size: 9px; font-weight: 700;
+    }
+    body.wire-mode .sec-h .ac { color: var(--blue); }
+
+    @media (max-width: 1120px) {
+      .combo-grid { grid-template-columns: 1fr; gap: 30px; }
+      .atom-box { transform: scale(0.95); }
+      .spec-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .stage-card { padding: 22px 18px; border-radius: 20px; }
+      .atom-box { transform: scale(0.76); margin: -52px auto; }
+      .idx-row { grid-template-columns: 28px 1fr; padding: 12px 10px; }
+      .idx-chips { grid-column: 2 / -1; margin-top: 6px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .orbit-ring, .planet-inner, .planet-pop { animation: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot">S</div>
+      <div>
+        <h1>Skills Wireframe — Atom (Left) + Index (Right)</h1>
+        <p>Default 13 core icons orbit · Click any category row to switch the Atom to ONLY that group</p>
+      </div>
+    </div>
+    <div class="controls">
+      <button type="button" class="ctrl-btn is-accent" id="reset-top-btn" hidden>↺ Reset Default (13)</button>
+      <button type="button" class="ctrl-btn" id="wire-btn">Blueprint: OFF</button>
+      <a href="skills-wireframes.html" class="ctrl-btn">← All 6 Options</a>
+      <a href="index.html#skills" class="ctrl-btn">Live Site</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hint-bar">
+      <span><strong>Try clicking any row on the right:</strong> e.g. click <strong>01 Languages</strong> — the Atom converts so <strong>only Python, Java, JavaScript, SQL</strong> rotate! Click the row again or the <strong>orange core</strong> to reset.</span>
+      <span class="status-pill" id="status-pill"><span class="status-dot"></span><span id="status-text">Default · 13 Core Skills</span></span>
+    </div>
+
+    <section class="stage-card">
+      <div class="sec-head">
+        <h2 class="sec-h"><span class="ln">04</span>&lt; <span class="ac">Skills</span> &gt;</h2>
+        <div class="mode-badge">
+          <span id="mode-summary">Hover a row to preview · Click a row to convert the Atom</span>
+          <button type="button" class="reset-inline" id="reset-inline-btn">↺ Show Default 13</button>
+        </div>
+      </div>
+
+      <div class="combo-grid">
+        <!-- LEFT: Dynamic Orbiting Atom -->
+        <div class="atom-panel">
+          <div class="atom-box" id="atom-box">
+            <button type="button" class="atom-core" id="atom-core" aria-label="Reset skills atom to default core skills">
+              <strong id="core-title">SS<br />AI + DEV</strong>
+              <small id="core-sub">13 Core</small>
+            </button>
+            <div class="orbit-ring" id="ring-1"></div>
+            <div class="orbit-ring" id="ring-2"></div>
+            <div class="orbit-ring" id="ring-3"></div>
+          </div>
+          <div class="atom-caption" id="atom-caption">
+            <strong>Default Orbit (13 Core):</strong><br />
+            Inner: Python · Java · JS · SQL &nbsp;|&nbsp;
+            Mid: PyTorch · TF · GenAI · LangChain &nbsp;|&nbsp;
+            Outer: AWS · Git · Docker · Linux · Bitbucket
+          </div>
+        </div>
+
+        <!-- RIGHT: All 8 Clickable Category Rows (37 exact skills) -->
+        <div class="idx-panel" id="idx-panel" role="list" aria-label="Skill categories"></div>
+      </div>
+    </section>
+
+    <section class="spec-grid" aria-label="How this wireframe works">
+      <article class="spec-card">
+        <h3>1 · Default View (Load)</h3>
+        <p>Only your <strong>13 chosen core skills</strong> rotate across 3 clean rings: Python, Java, JavaScript, SQL, PyTorch, TensorFlow, GenAI, LangChain, AWS, Git, Docker, Linux, Bitbucket. <em>(SQL is shown once to avoid a duplicate icon.)</em></p>
+      </article>
+      <article class="spec-card">
+        <h3>2 · Click Any Row</h3>
+        <p>The Atom <strong>replaces all rings</strong> so <strong>ONLY that group's skills</strong> rotate — e.g. <strong>Languages</strong> shows only 4 icons (Python, Java, JS, SQL), <strong>Backend</strong> shows 2 (Flask, REST APIs), and <strong>Gen AI</strong> splits 8 icons evenly across 2 rings.</p>
+      </article>
+      <article class="spec-card">
+        <h3>3 · Reset &amp; Hover</h3>
+        <p>Click the <strong>active row again</strong>, click the <strong>orange center core</strong>, or press <strong>↺ Show Default 13</strong> to bring back the 13-skill core Atom. Hovering any orbiting icon pauses rotation and shows its name.</p>
+      </article>
+    </section>
+  </main>
+
+  <script>
+    // Verified multi-color SVGs for every tool + clean custom icon marks for concepts
+    const ICONS = {
+      python: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M31.8 6C20.2 6 21 11 21 11v5.2h11.1v1.7H16.6S8 16.9 8 28.6s7.5 11.3 7.5 11.3h4.5v-5.4s-.2-7.5 7.4-7.5h12.7s7.1.1 7.1-6.9V13s1.1-7-15.4-7Zm-6.8 4.2a2.1 2.1 0 1 1 0 4.2 2.1 2.1 0 0 1 0-4.2Z" fill="#3776AB"/><path d="M32.2 58c11.6 0 10.8-5 10.8-5v-5.2H31.9v-1.7h15.5S56 47.1 56 35.4s-7.5-11.3-7.5-11.3H44v5.4s.2 7.5-7.4 7.5H23.9s-7.1-.1-7.1 6.9V51s-1.1 7 15.4 7Zm6.8-4.2a2.1 2.1 0 1 1 0-4.2 2.1 2.1 0 0 1 0-4.2Z" fill="#FFD43B"/></svg>`,
+      java: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M29 9c5 4-4 8 1 13 3 3-1 6-1 6s7-3 5-9c-2-5-5-6-5-10Z" fill="#E76F00"/><path d="M38 12c3 3-2 6 1 10 2 2-1 5-1 5s5-2 4-7c-1-4-4-5-4-8Z" fill="#EA2D2E"/><path d="M18 33h24v9c0 6.2-5 11-12 11s-12-4.8-12-11v-9Z" fill="#5382A1"/><path d="M42 35h4a4.5 4.5 0 1 1 0 9h-4" fill="none" stroke="#5382A1" stroke-width="3.6" stroke-linecap="round"/><path d="M15 52c5 3 25 3 30 0" fill="none" stroke="#E76F00" stroke-width="2.6" stroke-linecap="round"/></svg>`,
+      js: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="48" height="48" rx="10" fill="#F7DF1E"/><text x="48" y="48" text-anchor="end" font-family="DM Sans, sans-serif" font-weight="800" font-size="24" fill="#111318">JS</text></svg>`,
+      sql: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="17" rx="18" ry="8" fill="#336791"/><path d="M14 17v13c0 4.4 8 8 18 8s18-3.6 18-8V17" fill="#4A86B8"/><path d="M14 30v14c0 4.4 8 8 18 8s18-3.6 18-8V30" fill="#336791"/><ellipse cx="32" cy="17" rx="14" ry="5" fill="#7FB5E6" opacity="0.75"/></svg>`,
+      pytorch: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M44.3 20.4l-4.5 4.5a12.5 12.5 0 1 1-17.7 0l9.9-9.9 1.6-1.6V6L17.6 22a19 19 0 1 0 26.8 0l-.1-1.6Z" fill="#EE4C2C"/><circle cx="40.5" cy="14.5" r="3.4" fill="#EE4C2C"/></svg>`,
+      tensorflow: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><polygon points="32,6 10,19 10,29 24,21 24,53 32,58 32,16" fill="#FF6F00"/><polygon points="32,6 54,19 54,29 40,21 40,29 48,34 48,43 40,38 40,53 32,58 32,16" fill="#FFA800"/><polygon points="32,26 40,21 40,29 32,34" fill="#FF8F00"/></svg>`,
+      sklearn: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><ellipse cx="26" cy="36" rx="18" ry="12" transform="rotate(-18 26 36)" fill="#F7931E"/><circle cx="43" cy="23" r="11" fill="#3499CD"/><text x="25" y="40" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="11.5" fill="#fff">sk</text><text x="43" y="27" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="700" font-size="9" fill="#fff">ml</text></svg>`,
+      ml: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="48" height="48" rx="14" fill="#FFF7ED"/><polyline points="16,44 26,34 34,39 48,20" fill="none" stroke="#EA580C" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="16" cy="44" r="4" fill="#2563EB"/><circle cx="26" cy="34" r="4" fill="#F97316"/><circle cx="34" cy="39" r="4" fill="#2563EB"/><circle cx="48" cy="20" r="4.5" fill="#EA580C"/></svg>`,
+      dl: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="48" height="48" rx="14" fill="#EEF2FF"/><line x1="18" y1="20" x2="32" y2="16" stroke="#818CF8" stroke-width="2.4"/><line x1="18" y1="20" x2="32" y2="32" stroke="#818CF8" stroke-width="2.4"/><line x1="18" y1="44" x2="32" y2="32" stroke="#818CF8" stroke-width="2.4"/><line x1="18" y1="44" x2="32" y2="48" stroke="#818CF8" stroke-width="2.4"/><line x1="32" y1="16" x2="46" y2="32" stroke="#4F46E5" stroke-width="2.4"/><line x1="32" y1="32" x2="46" y2="32" stroke="#4F46E5" stroke-width="2.4"/><line x1="32" y1="48" x2="46" y2="32" stroke="#4F46E5" stroke-width="2.4"/><circle cx="18" cy="20" r="4.5" fill="#6366F1"/><circle cx="18" cy="44" r="4.5" fill="#6366F1"/><circle cx="32" cy="16" r="4.5" fill="#06B6D4"/><circle cx="32" cy="32" r="4.5" fill="#4F46E5"/><circle cx="32" cy="48" r="4.5" fill="#06B6D4"/><circle cx="46" cy="32" r="5" fill="#EC4899"/></svg>`,
+      genai: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="24" fill="none" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 4"/><line x1="32" y1="32" x2="32" y2="9" stroke="#06B6D4" stroke-width="2.6" stroke-linecap="round"/><line x1="32" y1="32" x2="52" y2="44" stroke="#F97316" stroke-width="2.6" stroke-linecap="round"/><line x1="32" y1="32" x2="12" y2="44" stroke="#10B981" stroke-width="2.6" stroke-linecap="round"/><circle cx="32" cy="32" r="14" fill="#6366F1"/><path d="M32 23.2l2.1 6.2 6.2 2.1-6.2 2.1-2.1 6.2-2.1-6.2-6.2-2.1 6.2-2.1 2.1-6.2Z" fill="#fff"/><circle cx="32" cy="9" r="5" fill="#06B6D4" stroke="#fff" stroke-width="1.8"/><circle cx="52" cy="44" r="5" fill="#F97316" stroke="#fff" stroke-width="1.8"/><circle cx="12" cy="44" r="5" fill="#10B981" stroke="#fff" stroke-width="1.8"/></svg>`,
+      llms: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="8" y="8" width="48" height="48" rx="14" fill="#F5F3FF"/><rect x="15" y="18" width="34" height="28" rx="8" fill="#7C3AED"/><text x="32" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11.5" fill="#fff">LLM</text></svg>`,
+      rag: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="14" width="18" height="26" rx="4" fill="#0EA5E9"/><line x1="14" y1="22" x2="24" y2="22" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><line x1="14" y1="29" x2="22" y2="29" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M29 27h9" stroke="#6366F1" stroke-width="3.4" stroke-linecap="round"/><circle cx="46" cy="27" r="10" fill="#8B5CF6"/><path d="M46 21l1.5 4.3 4.3 1.5-4.3 1.5L46 33l-1.5-4.7-4.3-1.5 4.3-1.5Z" fill="#fff"/><rect x="18" y="45" width="28" height="9" rx="4.5" fill="#10B981"/></svg>`,
+      nlp: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M12 16a6 6 0 0 1 6-6h28a6 6 0 0 1 6 6v22a6 6 0 0 1-6 6H26l-10 9v-9h-2a2 2 0 0 1-2-2V16Z" fill="#0EA5E9"/><line x1="20" y1="22" x2="44" y2="22" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><line x1="20" y1="31" x2="36" y2="31" stroke="#FEF08A" stroke-width="3.6" stroke-linecap="round"/></svg>`,
+      langchain: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="7" y="19" width="26" height="16" rx="8" transform="rotate(-24 20 27)" fill="none" stroke="#1C3C3C" stroke-width="5.2"/><rect x="31" y="28" width="26" height="16" rx="8" transform="rotate(-24 44 36)" fill="none" stroke="#10B981" stroke-width="5.2"/><circle cx="17" cy="28" r="3" fill="#10B981"/><circle cx="47" cy="35" r="3" fill="#1C3C3C"/></svg>`,
+      langgraph: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M18 46L32 16l14 30H18Z" fill="none" stroke="#4F46E5" stroke-width="4" stroke-linejoin="round"/><circle cx="32" cy="16" r="6.5" fill="#06B6D4"/><circle cx="18" cy="46" r="6.5" fill="#4F46E5"/><circle cx="46" cy="46" r="6.5" fill="#7C3AED"/></svg>`,
+      yolo: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M10 21V12a2 2 0 0 1 2-2h9M43 10h9a2 2 0 0 1 2 2v9M54 43v9a2 2 0 0 1-2 2h-9M21 54h-9a2 2 0 0 1-2-2v-9" fill="none" stroke="#1D4ED8" stroke-width="4.5" stroke-linecap="round"/><rect x="19" y="19" width="26" height="26" rx="5" fill="#FACC15"/><circle cx="32" cy="32" r="5" fill="#1D4ED8"/></svg>`,
+      ocr: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="10" width="40" height="44" rx="7" fill="#EFF6FF" stroke="#2563EB" stroke-width="3"/><text x="32" y="34" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="16" fill="#1E3A8A">Aa</text><line x1="8" y1="39" x2="56" y2="39" stroke="#F97316" stroke-width="4" stroke-linecap="round"/></svg>`,
+      flask: `<svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path fill="#111318" d="M10.773 2.878c-.013 1.434.322 4.624.445 5.734l-8.558 3.83c-.56-.959-.98-2.304-1.237-3.38l-.06.027c-.205.09-.406.053-.494-.088l-.011-.018l-.82-1.506c-.058-.105-.05-.252.024-.392a.78.78 0 0 1 .358-.331l9.824-4.207c.146-.064.299-.063.4.004c.106.062.127.128.13.327Z"/><path fill="#3776AB" d="M11.453 9.878c.523 1.97.675 2.412.832 2.818l-7.263 3.7a19.4 19.4 0 0 1-1.81-2.83z"/><path fill="#111318" d="M23.885 18.664h.003c.283.402-.047.657-.153.698l-.947.37c.037.125.035.319-.217.414l-.736.287c-.229.09-.398-.059-.42-.2l-.025-.125c-4.427 1.784-7.94 1.685-10.696.647c-1.981-.745-3.576-1.983-4.846-3.379l6.948-3.54c.721 1.431 1.586 2.454 2.509 3.178c2.086 1.638 4.415 1.712 5.793 1.563l-.047-.233c-.015-.077.007-.135.086-.165l.734-.288a.3.3 0 0 1 .342.086l.748-.288a.31.31 0 0 1 .341.086z"/></svg>`,
+      restapi: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M16 24h26l-6-6" fill="none" stroke="#0EA5E9" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M48 40H22l6 6" fill="none" stroke="#10B981" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="8" width="48" height="48" rx="12" fill="none" stroke="#CBD5E1" stroke-width="2.5"/><text x="32" y="35.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="11" fill="#1E293B">{API}</text></svg>`,
+      sqlite: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="18" rx="16" ry="7" fill="#003B57"/><path d="M16 18v12c0 4 7 7 16 7s16-3 16-7V18" fill="#0F80CC"/><path d="M16 30v14c0 4 7 7 16 7s16-3 16-7V30" fill="#003B57"/><ellipse cx="32" cy="18" rx="12" ry="4.2" fill="#8CCCF5"/></svg>`,
+      mongodb: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M32 6C24 18 17 26 17 37c0 9 7 15 14 17l1 5 1-5c7-2 14-8 14-17 0-11-7-19-15-31Z" fill="#47A248"/><path d="M32 6v48c7-2 14-8 14-17 0-11-6-19-14-31Z" fill="#00684A" opacity="0.48"/><line x1="32" y1="22" x2="32" y2="57" stroke="#A6E3B0" stroke-width="2" stroke-linecap="round"/></svg>`,
+      aws: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><text x="32" y="33" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="21" letter-spacing="-0.5" fill="#232F3E">aws</text><path d="M12 41c11 8.5 29 8.5 40 0" fill="none" stroke="#FF9900" stroke-width="4.2" stroke-linecap="round"/><path d="M46 39l6.5 1.8-2 6" fill="none" stroke="#FF9900" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      awsec2: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="44" height="44" rx="10" fill="#ED7100"/><rect x="20" y="20" width="24" height="24" rx="4" fill="#fff"/><text x="32" y="36" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="10.5" fill="#ED7100">EC2</text></svg>`,
+      awsrds: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="10" width="44" height="44" rx="10" fill="#3B48CC"/><ellipse cx="32" cy="23" rx="12" ry="4.5" fill="#fff"/><path d="M20 23v18c0 2.5 5.4 4.5 12 4.5s12-2 12-4.5V23" fill="none" stroke="#fff" stroke-width="2.6"/><text x="32" y="37" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="9" fill="#fff">RDS</text></svg>`,
+      awss3: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M16 18h32l-4 32a5 5 0 0 1-5 4H25a5 5 0 0 1-5-4l-4-32Z" fill="#569A31"/><ellipse cx="32" cy="18" rx="16" ry="5.5" fill="#81C752"/><text x="32" y="39" text-anchor="middle" font-family="JetBrains Mono, monospace" font-weight="800" font-size="12" fill="#fff">S3</text></svg>`,
+      git: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="13" y="13" width="38" height="38" rx="7" transform="rotate(45 32 32)" fill="#F05032"/><path d="M24 22l16 16M32 30v14" stroke="#fff" stroke-width="4" stroke-linecap="round"/><circle cx="24" cy="22" r="4" fill="#fff"/><circle cx="32" cy="30" r="4" fill="#fff"/><circle cx="40" cy="38" r="4" fill="#fff"/><circle cx="32" cy="44" r="4" fill="#fff"/></svg>`,
+      github: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="25" fill="#181A20"/><path fill="#fff" d="M32 13a19 19 0 0 0-6 37c1 .2 1.3-.4 1.3-.9v-3.4c-5.2 1.1-6.3-2.2-6.3-2.2-.9-2.2-2.1-2.8-2.1-2.8-1.7-1.2.1-1.2.1-1.2 1.9.1 2.9 1.9 2.9 1.9 1.7 2.9 4.5 2.1 5.6 1.6.2-1.3.7-2.1 1.2-2.6-4.2-.5-8.6-2.1-8.6-9.3 0-2.1.7-3.8 1.9-5.1-.2-.5-.8-2.4.2-5 0 0 1.6-.5 5.2 2a18.2 18.2 0 0 1 9.5 0c3.6-2.5 5.2-2 5.2-2 1 2.6.4 4.5.2 5 1.2 1.3 1.9 3 1.9 5.1 0 7.2-4.4 8.8-8.6 9.3.7.6 1.3 1.8 1.3 3.6v5.3c0 .5.3 1.1 1.3.9A19 19 0 0 0 32 13Z"/></svg>`,
+      bitbucket: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M9 12a2 2 0 0 1 2-2h42a2 2 0 0 1 2 2.4l-6.8 39.2A2.5 2.5 0 0 1 45.7 54H18.3a2.5 2.5 0 0 1-2.5-2.1L9 12.4V12Z" fill="#2684FF"/><path d="M51 30H37l-2.3 12h-5.4L26.8 26H11.5l4.3 25.9A2.5 2.5 0 0 0 18.3 54h27.4a2.5 2.5 0 0 0 2.5-2.1L51 30Z" fill="#0052CC"/><polygon points="26,24 38,24 36,38 28,38" fill="#fff"/></svg>`,
+      linux: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><ellipse cx="32" cy="35" rx="16" ry="21" fill="#181A20"/><ellipse cx="32" cy="40" rx="11" ry="14" fill="#fff"/><circle cx="27" cy="21" r="2.2" fill="#fff"/><circle cx="37" cy="21" r="2.2" fill="#fff"/><polygon points="32,29 26,24 38,24" fill="#FCC624"/><ellipse cx="22" cy="54" rx="7" ry="4" fill="#FCC624"/><ellipse cx="42" cy="54" rx="7" ry="4" fill="#FCC624"/></svg>`,
+      docker: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="13" y="25" width="7" height="7" rx="1" fill="#2496ED"/><rect x="21" y="25" width="7" height="7" rx="1" fill="#1D84D6"/><rect x="29" y="25" width="7" height="7" rx="1" fill="#2496ED"/><rect x="21" y="17" width="7" height="7" rx="1" fill="#38BDF8"/><rect x="29" y="17" width="7" height="7" rx="1" fill="#2496ED"/><rect x="37" y="25" width="7" height="7" rx="1" fill="#38BDF8"/><path d="M8 35h40c1 0 3.5-3.5 5.5-2.5 1.5.8 1.2 3.8 0 5.5 2-.1 3.5.7 3.5.7s-1 2.7-4.6 3.1C48 51 39 54 27 54 14 54 7 47 8 35Z" fill="#2496ED"/><circle cx="19" cy="43" r="1.6" fill="#fff"/></svg>`,
+      dsa: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><line x1="32" y1="18" x2="18" y2="38" stroke="#0EA5E9" stroke-width="3.6"/><line x1="32" y1="18" x2="46" y2="38" stroke="#0EA5E9" stroke-width="3.6"/><circle cx="32" cy="18" r="8" fill="#0284C7"/><circle cx="18" cy="42" r="8" fill="#38BDF8"/><circle cx="46" cy="42" r="8" fill="#0EA5E9"/></svg>`,
+      algo: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="10" y="12" width="16" height="16" rx="4" fill="#2563EB"/><rect x="38" y="12" width="16" height="16" rx="4" fill="#10B981"/><rect x="24" y="38" width="16" height="16" rx="4" fill="#F59E0B"/><path d="M26 20h12M46 28v10H39" fill="none" stroke="#64748B" stroke-width="3" stroke-linecap="round"/></svg>`,
+      oop: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="12" width="22" height="22" rx="6" fill="#6366F1"/><rect x="24" y="24" width="22" height="22" rx="6" fill="#0EA5E9" opacity="0.9"/><rect x="34" y="34" width="18" height="18" rx="5" fill="#10B981"/></svg>`,
+      problem: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="26" r="15" fill="#FACC15"/><path d="M25 39h14l-2 9H27l-2-9Z" fill="#64748B"/><line x1="27" y1="52" x2="37" y2="52" stroke="#334155" stroke-width="4" stroke-linecap="round"/><path d="M32 18v8M28 24l4 4 4-4" fill="none" stroke="#B45309" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+      analytics: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="12" y="34" width="10" height="18" rx="3" fill="#38BDF8"/><rect x="27" y="22" width="10" height="30" rx="3" fill="#6366F1"/><rect x="42" y="12" width="10" height="40" rx="3" fill="#10B981"/></svg>`,
+      comm: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><path d="M10 18a6 6 0 0 1 6-6h22a6 6 0 0 1 6 6v14a6 6 0 0 1-6 6H22l-8 7v-7h-4Z" fill="#10B981"/><path d="M26 30h22a6 6 0 0 1 6 6v10a6 6 0 0 1-6 6h-2v6l-8-6H26a6 6 0 0 1-6-6V36a6 6 0 0 1 6-6Z" fill="#0EA5E9" opacity="0.92"/></svg>`,
+      team: `<svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="24" r="7" fill="#3B82F6"/><circle cx="42" cy="24" r="7" fill="#F97316"/><circle cx="32" cy="21" r="8" fill="#10B981"/><path d="M10 49c0-7 5-12 12-12s12 5 12 12M30 49c0-7 5-12 12-12s12 5 12 12" fill="#CBD5E1"/><path d="M20 51c0-8 5-13 12-13s12 5 12 13" fill="#10B981"/></svg>`
+    };
+
+    // ALL 8 Categories & 37 exact skills from Santhosh's pasted list
+    const GROUPS = [
+      {
+        id: "languages",
+        num: "01",
+        label: "Languages",
+        short: "Languages",
+        items: [
+          { name: "Python", short: "Python", icon: "python" },
+          { name: "Java", short: "Java", icon: "java" },
+          { name: "JavaScript", short: "JS", icon: "js" },
+          { name: "SQL", short: "SQL", icon: "sql" }
+        ]
+      },
+      {
+        id: "aiml",
+        num: "02",
+        label: "AI & Machine Learning",
+        short: "AI & ML",
+        items: [
+          { name: "Machine Learning", short: "ML", icon: "ml" },
+          { name: "Deep Learning", short: "Deep Learning", icon: "dl" },
+          { name: "Scikit-learn", short: "Sklearn", icon: "sklearn" },
+          { name: "PyTorch", short: "PyTorch", icon: "pytorch" },
+          { name: "TensorFlow", short: "TensorFlow", icon: "tensorflow" }
+        ]
+      },
+      {
+        id: "genai",
+        num: "03",
+        label: "Gen AI & Vision",
+        short: "Gen AI",
+        items: [
+          { name: "LLMs", short: "LLMs", icon: "llms" },
+          { name: "RAG", short: "RAG", icon: "rag" },
+          { name: "NLP", short: "NLP", icon: "nlp" },
+          { name: "LangChain", short: "LangChain", icon: "langchain" },
+          { name: "LangGraph", short: "LangGraph", icon: "langgraph" },
+          { name: "AI Agents", short: "AI Agents", icon: "genai" },
+          { name: "YOLO", short: "YOLO", icon: "yolo" },
+          { name: "OCR", short: "OCR", icon: "ocr" }
+        ]
+      },
+      {
+        id: "backend",
+        num: "04",
+        label: "Backend & APIs",
+        short: "Backend",
+        items: [
+          { name: "Flask", short: "Flask", icon: "flask" },
+          { name: "REST APIs", short: "REST APIs", icon: "restapi" }
+        ]
+      },
+      {
+        id: "dbaws",
+        num: "05",
+        label: "Databases & AWS",
+        short: "DB & AWS",
+        items: [
+          { name: "PostgreSQL", short: "PostgreSQL", icon: "sql" },
+          { name: "SQLite", short: "SQLite", icon: "sqlite" },
+          { name: "MongoDB", short: "MongoDB", icon: "mongodb" },
+          { name: "AWS EC2", short: "AWS EC2", icon: "awsec2" },
+          { name: "AWS RDS", short: "AWS RDS", icon: "awsrds" },
+          { name: "AWS S3", short: "AWS S3", icon: "awss3" }
+        ]
+      },
+      {
+        id: "devops",
+        num: "06",
+        label: "DevOps & Tools",
+        short: "DevOps",
+        items: [
+          { name: "Git", short: "Git", icon: "git" },
+          { name: "GitHub", short: "GitHub", icon: "github" },
+          { name: "Bitbucket", short: "Bitbucket", icon: "bitbucket" },
+          { name: "Linux", short: "Linux", icon: "linux" },
+          { name: "Docker", short: "Docker", icon: "docker" }
+        ]
+      },
+      {
+        id: "cs",
+        num: "07",
+        label: "CS Concepts",
+        short: "CS Core",
+        items: [
+          { name: "Data Structures", short: "DSA", icon: "dsa" },
+          { name: "Algorithms", short: "Algorithms", icon: "algo" },
+          { name: "Object-Oriented Programming", short: "OOP", icon: "oop" }
+        ]
+      },
+      {
+        id: "soft",
+        num: "08",
+        label: "Soft Skills",
+        short: "Soft Skills",
+        items: [
+          { name: "Problem Solving", short: "Problem Solving", icon: "problem" },
+          { name: "Analytical Thinking", short: "Analytical", icon: "analytics" },
+          { name: "Communication", short: "Comms", icon: "comm" },
+          { name: "Team Collaboration", short: "Teamwork", icon: "team" }
+        ]
+      }
+    ];
+
+    // Exact Default 13 Core Rotating Skills requested by Santhosh
+    // (SQL listed twice in prompt — deduplicated once cleanly on inner ring)
+    const DEFAULT_RINGS = [
+      {
+        radius: 92,
+        dir: "is-cw",
+        dur: "24s",
+        items: [
+          { name: "Python", short: "Python", icon: "python", groups: ["languages"] },
+          { name: "Java", short: "Java", icon: "java", groups: ["languages"] },
+          { name: "JavaScript", short: "JS", icon: "js", groups: ["languages"] },
+          { name: "SQL", short: "SQL", icon: "sql", groups: ["languages", "dbaws"] }
+        ]
+      },
+      {
+        radius: 144,
+        dir: "is-ccw",
+        dur: "34s",
+        items: [
+          { name: "PyTorch", short: "PyTorch", icon: "pytorch", groups: ["aiml"] },
+          { name: "TensorFlow", short: "TensorFlow", icon: "tensorflow", groups: ["aiml"] },
+          { name: "GenAI", short: "GenAI", icon: "genai", groups: ["genai"] },
+          { name: "LangChain", short: "LangChain", icon: "langchain", groups: ["genai"] }
+        ]
+      },
+      {
+        radius: 196,
+        dir: "is-cw",
+        dur: "46s",
+        items: [
+          { name: "AWS", short: "AWS", icon: "aws", groups: ["dbaws"] },
+          { name: "Git", short: "Git", icon: "git", groups: ["devops"] },
+          { name: "Docker", short: "Docker", icon: "docker", groups: ["devops"] },
+          { name: "Linux", short: "Linux", icon: "linux", groups: ["devops"] },
+          { name: "Bitbucket", short: "Bitbucket", icon: "bitbucket", groups: ["devops"] }
+        ]
+      }
+    ];
+
+    const atomBox = document.getElementById("atom-box");
+    const atomCore = document.getElementById("atom-core");
+    const coreTitle = document.getElementById("core-title");
+    const coreSub = document.getElementById("core-sub");
+    const ringEls = [
+      document.getElementById("ring-1"),
+      document.getElementById("ring-2"),
+      document.getElementById("ring-3")
+    ];
+    const idxPanel = document.getElementById("idx-panel");
+    const statusPill = document.getElementById("status-pill");
+    const statusText = document.getElementById("status-text");
+    const modeSummary = document.getElementById("mode-summary");
+    const atomCaption = document.getElementById("atom-caption");
+    const resetInlineBtn = document.getElementById("reset-inline-btn");
+    const resetTopBtn = document.getElementById("reset-top-btn");
+
+    let activeGroupId = null;
+
+    // Build right-side editorial index rows
+    idxPanel.innerHTML = GROUPS.map((g) => `
+      <div class="idx-row" role="button" tabindex="0" data-group="${g.id}" aria-pressed="false" aria-label="Show only ${g.label} skills in the Atom">
+        <span class="idx-num">${g.num}</span>
+        <div class="idx-label-wrap">
+          <span class="idx-name">${g.label}</span>
+          <span class="idx-count">${g.items.length} skills · click to orbit</span>
+        </div>
+        <div class="idx-chips">
+          ${g.items.map((item) => `
+            <span class="chip">
+              <span class="chip-ico">${ICONS[item.icon]}</span>
+              ${item.name}
+            </span>`).join("")}
+        </div>
+      </div>`).join("");
+
+    const allRows = Array.from(idxPanel.querySelectorAll(".idx-row"));
+
+    function buildRingsForGroup(group) {
+      if (!group) return DEFAULT_RINGS;
+      const list = group.items.map((it) => ({ ...it, groups: [group.id] }));
+      // ≤5 items -> 1 clean big orbit ring; 6+ items -> 2 balanced rings
+      if (list.length <= 5) {
+        return [{ radius: 132, dir: "is-cw", dur: list.length <= 2 ? "14s" : "20s", items: list }];
+      }
+      const innerCount = Math.ceil(list.length / 2);
+      return [
+        { radius: 98, dir: "is-cw", dur: "22s", items: list.slice(0, innerCount) },
+        { radius: 186, dir: "is-ccw", dur: "32s", items: list.slice(innerCount) }
+      ];
+    }
+
+    function setDefaultCoreText() {
+      if (!activeGroupId) {
+        coreTitle.innerHTML = "SS<br />AI + DEV";
+        coreSub.textContent = "13 Core";
+      } else {
+        const g = GROUPS.find((x) => x.id === activeGroupId);
+        coreTitle.textContent = g.short;
+        coreSub.textContent = `${g.items.length} Skills · Reset`;
+      }
+    }
+
+    function renderAtom(groupId) {
+      activeGroupId = groupId;
+      const group = groupId ? GROUPS.find((x) => x.id === groupId) : null;
+      const rings = buildRingsForGroup(group);
+
+      atomBox.classList.remove("has-preview", "is-paused");
+      atomBox.classList.toggle("is-category-mode", Boolean(group));
+      atomCore.classList.toggle("is-resettable", Boolean(group));
+
+      ringEls.forEach((el, rIdx) => {
+        const cfg = rings[rIdx];
+        if (!cfg) {
+          el.innerHTML = "";
+          el.className = "orbit-ring";
+          el.style.width = "0px";
+          el.style.height = "0px";
+          el.style.opacity = "0";
+          return;
+        }
+        el.style.opacity = "1";
+        el.style.width = `${cfg.radius * 2}px`;
+        el.style.height = `${cfg.radius * 2}px`;
+        el.style.setProperty("--dur", cfg.dur);
+        el.className = `orbit-ring ${cfg.dir}`;
+
+        el.innerHTML = cfg.items.map((s, i) => {
+          const ang = (i / cfg.items.length) * Math.PI * 2 - Math.PI / 2;
+          const x = Math.cos(ang) * cfg.radius;
+          const y = Math.sin(ang) * cfg.radius;
+          const delay = ((rIdx * 4 + i) * 35);
+          return `
+            <div class="planet" style="transform:translate(${x.toFixed(1)}px,${y.toFixed(1)}px)">
+              <div class="planet-pop" style="animation-delay:${delay}ms">
+                <div class="planet-inner"
+                     data-name="${s.name}"
+                     data-groups="${s.groups.join(",")}"
+                     title="${s.name}">
+                  ${ICONS[s.icon]}
+                  <span class="planet-tag">${s.short}</span>
+                </div>
+              </div>
+            </div>`;
+        }).join("");
+      });
+
+      // Bind hover handlers to fresh planet elements
+      atomBox.querySelectorAll(".planet-inner").forEach((p) => {
+        p.addEventListener("pointerenter", () => {
+          atomBox.classList.add("is-paused");
+          coreTitle.textContent = p.dataset.name.length > 12 ? p.querySelector(".planet-tag").textContent : p.dataset.name;
+          coreSub.textContent = group ? group.short : "In default orbit";
+        });
+        p.addEventListener("pointerleave", () => {
+          atomBox.classList.remove("is-paused");
+          setDefaultCoreText();
+        });
+      });
+
+      // Update active row & UI status indicators
+      allRows.forEach((row) => {
+        const isActive = row.dataset.group === groupId;
+        row.classList.toggle("is-active", isActive);
+        row.setAttribute("aria-pressed", String(isActive));
+      });
+
+      setDefaultCoreText();
+      statusPill.classList.toggle("is-filtered", Boolean(group));
+      resetInlineBtn.classList.toggle("is-shown", Boolean(group));
+      resetTopBtn.hidden = !group;
+
+      if (group) {
+        statusText.textContent = `${group.label} · ${group.items.length} Skills Rotating`;
+        modeSummary.textContent = `Showing ONLY ${group.label} (${group.items.length} skills)`;
+        atomCaption.innerHTML = `<strong>${group.label} (${group.items.length}):</strong> ${group.items.map((x) => x.name).join(" · ")}<br />Click the active row or orange core to return to default 13.`;
+      } else {
+        statusText.textContent = "Default · 13 Core Skills";
+        modeSummary.textContent = "Hover a row to preview · Click a row to convert the Atom";
+        atomCaption.innerHTML = "<strong>Default Orbit (13 Core):</strong><br />Inner: Python · Java · JS · SQL &nbsp;|&nbsp; Mid: PyTorch · TF · GenAI · LangChain &nbsp;|&nbsp; Outer: AWS · Git · Docker · Linux · Bitbucket";
+      }
+    }
+
+    // Row click (convert/toggle) + hover preview (only in default 13-skill mode)
+    allRows.forEach((row) => {
+      const gid = row.dataset.group;
+      const toggleRow = () => renderAtom(activeGroupId === gid ? null : gid);
+
+      row.addEventListener("click", toggleRow);
+      row.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          toggleRow();
+        }
+      });
+
+      row.addEventListener("pointerenter", () => {
+        if (activeGroupId) return; // already locked to a selected category
+        const planets = Array.from(atomBox.querySelectorAll(".planet-inner"));
+        const matches = planets.filter((p) => p.dataset.groups.split(",").includes(gid));
+        const g = GROUPS.find((x) => x.id === gid);
+        coreTitle.textContent = g.short;
+        coreSub.textContent = matches.length ? `${matches.length} now · click all` : `Click for ${g.items.length}`;
+        if (matches.length) {
+          atomBox.classList.add("has-preview");
+          matches.forEach((p) => p.classList.add("is-lit"));
+        }
+      });
+      row.addEventListener("pointerleave", () => {
+        if (activeGroupId) return;
+        atomBox.classList.remove("has-preview");
+        atomBox.querySelectorAll(".planet-inner").forEach((p) => p.classList.remove("is-lit"));
+        setDefaultCoreText();
+      });
+    });
+
+    // Reset triggers: center orange core + inline pill + top button
+    atomCore.addEventListener("click", () => {
+      if (activeGroupId) renderAtom(null);
+    });
+    resetInlineBtn.addEventListener("click", () => renderAtom(null));
+    resetTopBtn.addEventListener("click", () => renderAtom(null));
+
+    // Blueprint mode toggle
+    const wireBtn = document.getElementById("wire-btn");
+    wireBtn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("wire-mode");
+      wireBtn.textContent = on ? "Blueprint: ON" : "Blueprint: OFF";
+      wireBtn.classList.toggle("is-on", on);
+    });
+
+    // Initial render: Default 13 Core Skills
+    renderAtom(null);
+  </script>
+</body>
+</html>

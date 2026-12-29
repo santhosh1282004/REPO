@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SS Santhosh — Software Developer &amp; AI Engineer</title>
+  <meta
+    name="description"
+    content="Portfolio of SS Santhosh — Software Developer &amp; AI Engineer specializing in Python, Java, PyTorch, TensorFlow, LangChain, LangGraph, RAG, Computer Vision, Flask, PostgreSQL, MongoDB, and AWS."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css?v=11" />
+</head>
+<body>
+  <!-- =================================================================
+       FIXED CHROME (Never moves when you scroll — ZERO outer boxes!)
+       ================================================================= -->
+
+  <!-- Top-Left Big Circular Profile Photo -->
+  <div class="fixed-avatar" id="avatar-zone">
+    <div class="avatar-accent" aria-hidden="true">
+      <svg viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="94" fill="#FF5A00" />
+        <text
+          x="100"
+          y="144"
+          text-anchor="middle"
+          font-family="DM Sans, system-ui, sans-serif"
+          font-weight="800"
+          font-size="148"
+          fill="rgba(255,255,255,0.22)"
+        >S</text>
+      </svg>
+    </div>
+    <button
+      class="avatar-circle"
+      id="avatar-btn"
+      type="button"
+      title="Click for a bigger photo view"
+      aria-label="View larger photo of SS Santhosh"
+    >
+      <img
+        src="assets/profile-crop.jpg"
+        alt="Portrait photo of SS Santhosh"
+        width="148"
+        height="148"
+      />
+    </button>
+  </div>
+
+  <!-- Middle-Left Separate Floating Nav Pills (No Outer Box!) -->
+  <nav class="fixed-nav" id="floating-nav" aria-label="Primary navigation">
+    <a href="#home" class="nav-pill is-active" data-sec="home" aria-current="page">
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+          <path d="M12 3.2 3.6 10a1 1 0 0 0 .6 1.8H6v7.2A1.8 1.8 0 0 0 7.8 20.8h8.4a1.8 1.8 0 0 0 1.8-1.8v-7.2h1.8a1 1 0 0 0 .6-1.8L12 3.2Zm-2.2 12.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm4.4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm-4.4-3.2a1 1 0 1 1 0-2 1 1 0 0 1 0 2Zm4.4 0a1 1 0 1 1 0-2 1 1 0 0 1 0 2Z" />
+        </svg>
+      </span>
+      <span>Home</span>
+    </a>
+
+    <a href="#experience" class="nav-pill" data-sec="experience">
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="7" width="18" height="13" rx="2" />
+          <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+          <path d="M3 13h18" />
+        </svg>
+      </span>
+      <span>Experience</span>
+    </a>
+
+    <a href="#freelancing" class="nav-pill" data-sec="freelancing">
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2Z" />
+        </svg>
+      </span>
+      <span>Freelancing</span>
+    </a>
+
+    <a href="#projects" class="nav-pill" data-sec="projects">
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m16 18 6-6-6-6" />
+          <path d="m8 6-6 6 6 6" />
+          <path d="m14.5 4-5 16" />
+        </svg>
+      </span>
+      <span>Projects</span>
+    </a>
+
+    <a href="#skills" class="nav-pill" data-sec="skills">
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2 2 7l10 5 10-5-10-5Z" />
+          <path d="m2 17 10 5 10-5" />
+          <path d="m2 12 10 5 10-5" />
+        </svg>
+      </span>
+      <span>Skills</span>
+    </a>
+
+    <a href="#education" class="nav-pill" data-sec="education">
+      <span class="nav-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 10v6M2 10l10-5 10 5-10 5-10-5Z" />
+          <path d="M6 12v5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5" />
+        </svg>
+      </span>
+      <span>Education</span>
+    </a>
+  </nav>
+
+  <!-- Bottom-Left 3 Separate Social Buttons (No Outer Box!) -->
+  <div class="fixed-socials" id="social-zone" aria-label="Social links">
+    <a
+      href="https://www.instagram.com/santhosh_senthilkumar_/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="social-btn social-instagram"
+      aria-label="Instagram — santhosh_senthilkumar_"
+      title="Instagram · @santhosh_senthilkumar_"
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="3" width="18" height="18" rx="5" />
+        <circle cx="12" cy="12" r="4" />
+        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+      </svg>
+    </a>
+
+    <a
+      href="https://www.linkedin.com/in/ss-santhosh"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="social-btn social-linkedin"
+      aria-label="LinkedIn — ss-santhosh"
+      title="LinkedIn · linkedin.com/in/ss-santhosh"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M5.2 3.5A2.2 2.2 0 1 0 5.2 8a2.2 2.2 0 0 0 0-4.4ZM3.3 9.7h3.8v10.8H3.3V9.7Zm6.3 0h3.6v1.5h.1c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.5 2.5 4.5 5.8v5.4h-3.8v-4.8c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.9H9.6V9.7Z" />
+      </svg>
+    </a>
+
+    <a
+      href="https://github.com/santhosh1282004"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="social-btn social-github"
+      aria-label="GitHub — santhosh1282004"
+      title="GitHub · github.com/santhosh1282004"
+    >
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M12 2.3a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.3-1.1.6-1.4-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.7-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.3Z" />
+      </svg>
+    </a>
+  </div>
+
+  <!-- Top-Right ONE Single Fixed CTA Button -->
+  <button class="fixed-cta" id="contact-btn" type="button">
+    <span class="work-pill-text">Work<br />with me</span>
+    <span class="work-pill-arrow" aria-hidden="true">
+      <svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M1 7h25" />
+        <path d="M21 2l5 5-5 5" />
+      </svg>
+    </span>
+  </button>
+
+  <!-- Floating Tooltip for Home Tech Icons -->
+  <div class="icon-tooltip" id="icon-tooltip" role="tooltip" hidden></div>
+
+  <!-- =================================================================
+       SEAMLESS CONTINUOUS SCROLLING PAGE (ZERO LINES BETWEEN SECTIONS!)
+       ================================================================= -->
+  <main class="seamless-page">
+
+    <!-- ===================== SECTION 01: HOME ===================== -->
+    <section class="home-section" id="home" data-section aria-label="Home">
+      <!-- Floating 20 Tech Icons stay strictly INSIDE #home -->
+      <canvas class="ripple-canvas" id="ripple-canvas" aria-hidden="true"></canvas>
+      <div class="physics-layer" id="physics-layer" aria-label="Floating interactive tech stack icons"></div>
+
+      <div class="hero-center">
+        <div class="hero-card-zone" id="hero-card-zone">
+          <div class="card-orange-accent" aria-hidden="true"></div>
+          <div class="hero-card">
+            <div class="code-line">
+              <span class="line-no">01</span>
+              <span class="bracket">&lt;</span>
+              <span class="code-text">Hi, I&apos;m <strong class="accent-word">Santhosh</strong> !</span>
+              <span class="bracket">&gt;</span>
+            </div>
+
+            <div class="code-line">
+              <span class="line-no">02</span>
+              <span class="bracket">&lt;</span>
+              <span class="code-text">
+                I&apos;m a <strong class="accent-word">Software Developer</strong>
+                <span class="inline-glyph" aria-hidden="true" title="Software Development">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="4" width="18" height="12" rx="2" fill="#181A20" stroke="#181A20" />
+                    <path d="M2 19h20" stroke="#181A20" stroke-width="2.2" />
+                    <path d="M9.5 8.5 7.5 10l2 1.5M14.5 8.5 16.5 10l-2 1.5" stroke="#FF8A5B" stroke-width="1.6" />
+                  </svg>
+                </span>
+              </span>
+            </div>
+
+            <div class="code-line code-line-indent">
+              <span class="line-no">03</span>
+              <span class="code-text">
+                and <strong class="accent-word">AI Engineer</strong>
+                <span class="inline-glyph" aria-hidden="true" title="AI & Machine Learning">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 2.5l2.2 6.3 6.3 2.2-6.3 2.2L12 19.5l-2.2-6.3L3.5 11l6.3-2.2L12 2.5Z" fill="#FF5A1F" />
+                    <circle cx="19" cy="5.5" r="1.4" fill="#FFD43B" />
+                  </svg>
+                </span>
+                .
+              </span>
+              <span class="bracket">&gt;</span>
+            </div>
+          </div>
+
+          <p class="hero-tagline">
+            I also build GenAI agents, RAG pipelines &amp; computer vision...
+          </p>
+        </div>
+
+        <p class="interaction-cue" id="interaction-cue">
+          <span class="cue-dot" aria-hidden="true"></span>
+          Move cursor near icons to float &amp; bounce — scroll down to explore
+        </p>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 02: EXPERIENCE ===================== -->
+    <section class="content-section exp-anim-stage" id="experience" data-section aria-label="Experience">
+      <div class="section-inner">
+        <div class="exp-title-wrap">
+          <div class="exp-title-glow" aria-hidden="true"></div>
+          <h2 class="sec-title exp-anim-title">
+            <span class="ln">01</span><span class="bracket">&lt;</span> <span class="ac">Experience</span> <span class="bracket">&gt;</span>
+          </h2>
+        </div>
+
+        <div class="exp-stack">
+          <!-- Flagship Current Company -->
+          <article class="exp-card is-current" data-glow-card>
+            <div class="exp-cursor-glow" aria-hidden="true"></div>
+            <div class="exp-row-head">
+              <div class="exp-logo is-real" title="Maaya Software Solutions">
+                <img src="assets/maaya-icon.png" alt="Maaya Software Solutions official logo" />
+              </div>
+              <div class="exp-head-main">
+                <span class="card-tag is-orange"><span class="exp-live-dot" aria-hidden="true"></span>Currently Working · Nov 2026 – Present</span>
+                <h3 class="exp-company">Maaya Software Solutions Private Limited</h3>
+                <p class="exp-role-meta">Software Developer · Namakkal, Tamil Nadu</p>
+                <p class="exp-about">ERP SaaS &amp; AI-powered business operations platform building HRMS and workflow software.</p>
+              </div>
+              <a class="exp-site-link" href="https://maayasoft.in" target="_blank" rel="noopener noreferrer">
+                maayasoft.in <span class="exp-link-arr" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <p class="exp-label">Work I Did</p>
+            <ul class="exp-bullets">
+              <li>Developing and maintaining HRMS modules for an ERP SaaS application.</li>
+              <li>Working with PostgreSQL for database design, data management, and query optimization.</li>
+              <li>Integrating application services with AWS EC2, AWS RDS, and AWS S3.</li>
+              <li>Developing and integrating REST APIs to support HRMS business workflows.</li>
+              <li>Participating in end-to-end feature development, including implementation, debugging, and testing.</li>
+            </ul>
+
+            <p class="exp-label">Skills Learned</p>
+            <div class="exp-chips">
+              <span class="tech-chip" data-icon="react"><span class="dot" style="background:#0EA5E9"></span>React</span>
+              <span class="tech-chip" data-icon="typescript"><span class="dot" style="background:#3178C6"></span>TypeScript</span>
+              <span class="tech-chip" data-icon="sql"><span class="dot" style="background:#336791"></span>PostgreSQL</span>
+              <span class="tech-chip" data-icon="aws"><span class="dot" style="background:#FF9900"></span>AWS EC2 / RDS / S3</span>
+              <span class="tech-chip" data-icon="restapi"><span class="dot" style="background:#10B981"></span>REST APIs</span>
+              <span class="tech-chip" data-icon="bitbucket"><span class="dot" style="background:#0052CC"></span>Git &amp; Bitbucket</span>
+            </div>
+          </article>
+
+          <!-- Compact Previous Internship -->
+          <article class="exp-card is-soft" data-glow-card>
+            <div class="exp-cursor-glow" aria-hidden="true"></div>
+            <div class="exp-row-head">
+              <div class="exp-logo is-alt is-real" title="ES EthicSecur SofTec">
+                <img src="assets/ethicsecur-logo.png" alt="ES EthicSecur SofTec official logo" />
+              </div>
+              <div class="exp-head-main">
+                <span class="card-tag">May – Oct 2026 · Internship</span>
+                <h3 class="exp-company is-sm">ES EthicSecur SofTec (P) Ltd.</h3>
+                <p class="exp-role-meta">AI/ML Intern / Software Developer · Salem, Tamil Nadu</p>
+                <p class="exp-about">IT security and software services company building practical AI and automation solutions.</p>
+              </div>
+              <a class="exp-site-link" href="https://www.ethicsecur.com" target="_blank" rel="noopener noreferrer">
+                ethicsecur.com <span class="exp-link-arr" aria-hidden="true">↗</span>
+              </a>
+            </div>
+
+            <p class="exp-label">Key Work</p>
+            <ul class="exp-bullets">
+              <li>Built an ANPR system using YOLO for vehicle &amp; license-plate detection and PaddleOCR pipelines for clean text extraction.</li>
+              <li>Built an LLM-powered chatbot turning natural-language questions into MongoDB retrieval queries with LangGraph.</li>
+            </ul>
+
+            <p class="exp-label">Skills Learned</p>
+            <div class="exp-chips">
+              <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
+              <span class="tech-chip" data-icon="yolo"><span class="dot" style="background:#1D4ED8"></span>YOLO ANPR</span>
+              <span class="tech-chip" data-icon="ocr"><span class="dot" style="background:#2932E1"></span>PaddleOCR</span>
+              <span class="tech-chip" data-icon="langgraph"><span class="dot" style="background:#4F46E5"></span>LangGraph</span>
+              <span class="tech-chip" data-icon="mongodb"><span class="dot" style="background:#47A248"></span>MongoDB</span>
+              <span class="tech-chip" data-icon="github"><span class="dot" style="background:#181A20"></span>Git &amp; GitHub</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 03: FREELANCING ===================== -->
+    <section class="content-section" id="freelancing" data-section aria-label="Freelancing">
+      <div class="section-inner">
+        <div class="sec-head-row">
+          <h2 class="sec-title">
+            <span class="ln">02</span><span class="bracket">&lt;</span> <span class="ac">Freelancing</span> <span class="bracket">&gt;</span>
+          </h2>
+          <span class="card-tag is-orange"><span class="exp-live-dot" aria-hidden="true"></span>Available for Work</span>
+        </div>
+
+        <div class="grid-3">
+          <article class="info-card">
+            <span class="card-tag is-purple">Service 01</span>
+            <h3 class="card-heading">AI Agents &amp; RAG Chatbots</h3>
+            <p class="card-copy">Custom document Q&amp;A systems, MongoDB natural-language chatbots, and LangChain / LangGraph agent workflows.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-tag is-green">Service 02</span>
+            <h3 class="card-heading">Backend APIs &amp; Databases</h3>
+            <p class="card-copy">Clean Flask REST APIs, PostgreSQL schema design, MongoDB integration, Docker packaging, and AWS EC2/RDS/S3 setup.</p>
+          </article>
+
+          <article class="info-card">
+            <span class="card-tag">Service 03</span>
+            <h3 class="card-heading">Computer Vision &amp; OCR</h3>
+            <p class="card-copy">Object and license-plate detection with YOLO, PaddleOCR text extraction, and automated PDF parsing pipelines.</p>
+          </article>
+        </div>
+
+        <div class="grid-2">
+          <article class="info-card is-placeholder">
+            <span class="card-tag is-orange">Client Slot 01</span>
+            <h3 class="card-heading">Add Your Freelance Project</h3>
+            <p class="card-copy">Ready for your real client build: goal, solution, tech stack, outcome, and live or repo link.</p>
+          </article>
+          <article class="info-card is-placeholder">
+            <span class="card-tag is-orange">Client Slot 02</span>
+            <h3 class="card-heading">Add Your Freelance Project</h3>
+            <p class="card-copy">Ready for a second client project, testimonial quote, or screenshot once shared.</p>
+          </article>
+        </div>
+
+        <article class="info-card is-accent freelance-banner">
+          <div>
+            <h3 class="card-heading" style="margin-top:0;">Step 1: Share Idea → Step 2: Build Demo → Step 3: Ship</h3>
+            <p class="card-copy">Reach out directly at <strong>san1282004@gmail.com</strong> or <strong>+91 6379487724</strong>.</p>
+          </div>
+          <div class="card-actions" style="margin-top:0;">
+            <a class="solid-btn" href="mailto:san1282004@gmail.com">Email Me →</a>
+            <button class="outline-btn" type="button" data-inline-copy="san1282004@gmail.com">Copy Email</button>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 04: PROJECTS ===================== -->
+    <section class="content-section" id="projects" data-section aria-label="Projects">
+      <div class="section-inner">
+        <h2 class="sec-title">
+          <span class="ln">03</span><span class="bracket">&lt;</span> <span class="ac">Projects</span> <span class="bracket">&gt;</span>
+        </h2>
+
+        <div class="filter-bar" role="group" aria-label="Filter projects by category">
+          <button type="button" class="filter-pill is-active" data-project-filter="all">All (4)</button>
+          <button type="button" class="filter-pill" data-project-filter="genai">Gen AI &amp; RAG</button>
+          <button type="button" class="filter-pill" data-project-filter="health">Healthcare AI</button>
+          <button type="button" class="filter-pill" data-project-filter="cv">Computer Vision</button>
+        </div>
+
+        <div class="grid-2">
+          <article class="info-card project-card" data-project-cat="genai">
+            <span class="card-tag is-purple">Personal Project · GenAI / RAG</span>
+            <div class="project-preview bg-indigo">
+              <code>URL → Chunk → FAISS → RAG</code>
+              <strong>GenAI WebMind Agent</strong>
+            </div>
+            <h3 class="card-heading">GenAI WebMind Agent</h3>
+            <ul class="bullet-list">
+              <li>Generative AI web-content Q&amp;A built with Streamlit, LangChain, and FAISS.</li>
+              <li>Chunked webpage content, stored vector embeddings, and returned answers with source URLs.</li>
+            </ul>
+            <div class="tech-chip-row">
+              <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
+              <span class="tech-chip" data-icon="streamlit"><span class="dot" style="background:#FF4B4B"></span>Streamlit</span>
+              <span class="tech-chip" data-icon="langchain"><span class="dot" style="background:#10B981"></span>LangChain</span>
+              <span class="tech-chip" data-icon="faiss"><span class="dot" style="background:#0668E1"></span>FAISS</span>
+            </div>
+            <div class="card-actions">
+              <a class="outline-btn" href="https://github.com/santhosh1282004/GenAI-WebMind-Agent" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            </div>
+          </article>
+
+          <article class="info-card project-card" data-project-cat="health genai">
+            <span class="card-tag is-green">Personal Project · Healthcare AI</span>
+            <div class="project-preview bg-teal">
+              <code>PDF → Regex / PyMuPDF → Insights</code>
+              <strong>Blood Report Health AI</strong>
+            </div>
+            <h3 class="card-heading">Health Recommendations AI Using Blood Reports</h3>
+            <ul class="bullet-list">
+              <li>Extracts lab markers (hemoglobin, RBC, WBC, platelets, glucose, thyroid, vitamins) from PDFs.</li>
+              <li>Generates plain health summaries, spots deficiencies, and suggests Indian diet tips.</li>
+            </ul>
+            <div class="tech-chip-row">
+              <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
+              <span class="tech-chip" data-icon="flask"><span class="dot" style="background:#181A20"></span>Flask</span>
+              <span class="tech-chip" data-icon="pymupdf"><span class="dot" style="background:#475569"></span>PyMuPDF</span>
+              <span class="tech-chip" data-icon="langchain"><span class="dot" style="background:#10B981"></span>LangChain</span>
+            </div>
+            <div class="card-actions">
+              <a class="outline-btn" href="https://github.com/santhosh1282004/health-recommendations-AI-using-blood-reports" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
+            </div>
+          </article>
+
+          <article class="info-card project-card" data-project-cat="cv">
+            <span class="card-tag">Internship Build · ES EthicSecur</span>
+            <div class="project-preview bg-amber">
+              <code>Frame → YOLO → PaddleOCR → Plate</code>
+              <strong>ANPR Plate Recognition System</strong>
+            </div>
+            <h3 class="card-heading">Automatic Number Plate Recognition (ANPR)</h3>
+            <ul class="bullet-list">
+              <li>YOLO vehicle and license-plate detection paired with PaddleOCR cleaning pipelines.</li>
+              <li>Integrated into reliable backend processing workflows.</li>
+            </ul>
+            <div class="tech-chip-row">
+              <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
+              <span class="tech-chip" data-icon="yolo"><span class="dot" style="background:#1D4ED8"></span>YOLO</span>
+              <span class="tech-chip" data-icon="ocr"><span class="dot" style="background:#2932E1"></span>PaddleOCR</span>
+            </div>
+          </article>
+
+          <article class="info-card project-card" data-project-cat="genai">
+            <span class="card-tag is-orange">Internship Build · ES EthicSecur</span>
+            <div class="project-preview bg-sky">
+              <code>Question → LangGraph → MongoDB</code>
+              <strong>LLM-to-MongoDB Chatbot</strong>
+            </div>
+            <h3 class="card-heading">LLM-Powered Database Query Chatbot</h3>
+            <ul class="bullet-list">
+              <li>Converts plain natural-language questions into MongoDB retrieval queries.</li>
+              <li>Connects LangGraph workflows with Python backend services and MongoDB.</li>
+            </ul>
+            <div class="tech-chip-row">
+              <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
+              <span class="tech-chip" data-icon="langgraph"><span class="dot" style="background:#4F46E5"></span>LangGraph</span>
+              <span class="tech-chip" data-icon="mongodb"><span class="dot" style="background:#47A248"></span>MongoDB</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 05: SKILLS ===================== -->
+    <section class="content-section skills-section" id="skills" data-section aria-label="Skills">
+      <div class="section-inner skills-inner skills-anim-stage" id="skills-stage">
+        <div class="sec-head-row skills-head">
+          <h2 class="sec-title">
+            <span class="ln">04</span><span class="bracket">&lt;</span> <span class="ac">Skills</span> <span class="bracket">&gt;</span>
+          </h2>
+          <button type="button" class="skills-reset-btn" id="skills-reset-btn" hidden>
+            ↺ Reset
+          </button>
+        </div>
+
+        <div class="skills-combo">
+          <!-- Left: Dynamic Click-to-Convert Rotating Atom (All straight, same direction) -->
+          <div class="atom-panel">
+            <div class="atom-box" id="atom-box">
+              <div class="atom-halo" aria-hidden="true"></div>
+              <button
+                type="button"
+                class="atom-core"
+                id="atom-core"
+                aria-label="Reset skills atom"
+              >
+                <strong id="core-title">SS<br />AI + DEV</strong>
+                <small id="core-sub" hidden></small>
+              </button>
+              <div class="orbit-ring" id="ring-1" aria-hidden="true"></div>
+              <div class="orbit-ring" id="ring-2" aria-hidden="true"></div>
+              <div class="orbit-ring" id="ring-3" aria-hidden="true"></div>
+              <div class="atom-planets" id="atom-planets"></div>
+            </div>
+          </div>
+
+          <!-- Right: Clean Clickable Category Rows (no numbers, no skill counts) -->
+          <div class="skills-index" id="skills-index" role="list" aria-label="Skill categories"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== SECTION 06: EDUCATION ===================== -->
+    <section class="content-section edu-section" id="education" data-section aria-label="Education">
+      <div class="section-inner edu-inner edu-anim-stage" id="edu-stage">
+        <div class="sec-head-row">
+          <h2 class="sec-title">
+            <span class="ln">05</span><span class="bracket">&lt;</span> <span class="ac">Education</span> <span class="bracket">&gt;</span>
+          </h2>
+          <button type="button" class="edu-swap-btn" id="edu-swap-btn">⇄ Swap Cards</button>
+        </div>
+
+        <!-- 3-Card Physical Arc Swap Deck (College ALWAYS front; School + IBM Cert in back) -->
+        <div class="edu-layout">
+          <div class="edu-deck-stage" id="edu-deck-stage">
+            <!-- CARD 0: V.S.B. Engineering College, Karur (Always front on load) -->
+            <article class="edu-card is-college is-front" id="edu-card-0" data-edu-card="0">
+              <div class="edu-card-top">
+                <div class="edu-inst-logo" title="V.S.B. Engineering College official crest">
+                  <img src="assets/vsbec-crest.png" alt="V.S.B. Engineering College, Karur official crest" />
+                </div>
+                <div class="edu-head-main">
+                  <div class="edu-tag-row">
+                    <span class="card-tag is-orange">2022 – 2026</span>
+                    <span class="card-tag is-slate">CGPA: 7.8</span>
+                    <span class="card-tag">Autonomous · NAAC</span>
+                  </div>
+                  <h3 class="edu-card-title">B.Tech in Artificial Intelligence &amp; Data Science</h3>
+                  <p class="edu-card-inst">V.S.B. Engineering College, Karur</p>
+                </div>
+                <a class="edu-site-link" href="https://vsbec.edu.in" target="_blank" rel="noopener noreferrer">vsbec.edu.in ↗</a>
+              </div>
+
+              <div>
+                <p class="edu-info-label">About College</p>
+                <p class="edu-about">Established in 2002, V.S.B. Engineering College is an autonomous institution affiliated to Anna University, Chennai, approved by AICTE, New Delhi, and accredited by NAAC with NBA-accredited programmes. The Department of Artificial Intelligence &amp; Data Science was established in 2021.</p>
+              </div>
+
+              <div>
+                <p class="edu-info-label">Core Majors &amp; Subjects</p>
+                <div class="edu-chip-row">
+                  <span class="edu-chip">Artificial Intelligence</span>
+                  <span class="edu-chip">Machine Learning</span>
+                  <span class="edu-chip">Deep Learning</span>
+                  <span class="edu-chip">Data Structures</span>
+                  <span class="edu-chip">Algorithms</span>
+                  <span class="edu-chip">OOP</span>
+                  <span class="edu-chip">Database Integration</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 1: Sri Vidya Mandir Matric HSS, Rasipuram -->
+            <article class="edu-card is-school is-back-1" id="edu-card-1" data-edu-card="1">
+              <div class="edu-card-top">
+                <div class="edu-inst-logo" title="Sri Vidya Mandir Matric HSS, Rasipuram official emblem">
+                  <img src="assets/svm-rasipuram-logo.png" alt="Sri Vidya Mandir Matriculation Higher Secondary School, Rasipuram official logo" />
+                </div>
+                <div class="edu-head-main">
+                  <div class="edu-tag-row">
+                    <span class="card-tag">2020 – 2022</span>
+                    <span class="card-tag is-slate">Rasipuram · TN</span>
+                  </div>
+                  <h3 class="edu-card-title">Higher Secondary Education (HSC)</h3>
+                  <p class="edu-card-inst">Sri Vidya Mandir Matriculation Higher Secondary School, Rasipuram</p>
+                </div>
+                <a class="edu-site-link" href="https://rasipuramsrividyamandirschools.org" target="_blank" rel="noopener noreferrer">Website ↗</a>
+              </div>
+
+              <div>
+                <p class="edu-info-label">About School</p>
+                <p class="edu-about">Recognised Matriculation Higher Secondary institution in Rasipuram, Namakkal District, Tamil Nadu, catering from Kindergarten through Class 12 with focus on strong academic foundations, discipline, values, and holistic student development.</p>
+              </div>
+
+              <div>
+                <p class="edu-info-label">Stream &amp; Foundation</p>
+                <div class="edu-chip-row">
+                  <span class="edu-chip">Higher Secondary (Class 12)</span>
+                  <span class="edu-chip">Matriculation Board · TN</span>
+                  <span class="edu-chip">Pre-Engineering Foundation</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- CARD 2: IBM SkillsBuild AI Agent Certification -->
+            <article class="edu-card is-cert is-back-2" id="edu-card-2" data-edu-card="2">
+              <div class="edu-card-top">
+                <div class="edu-inst-logo edu-ibm-logo" aria-hidden="true">
+                  <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="6" y="14" width="52" height="36" rx="8" fill="#0F62FE"/>
+                    <text x="32" y="38" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="18" letter-spacing="1.5" fill="#ffffff">IBM</text>
+                  </svg>
+                </div>
+                <div class="edu-head-main">
+                  <div class="edu-tag-row">
+                    <span class="card-tag is-green">Issued Jun 2026</span>
+                    <span class="card-tag is-slate">Certification</span>
+                  </div>
+                  <h3 class="edu-card-title">Intelligent by Design: Build an AI Agent</h3>
+                  <p class="edu-card-inst">IBM SkillsBuild Student Ambassador Program</p>
+                </div>
+                <button type="button" class="edu-copy-id-btn" data-inline-copy="ALM-COURSE_3946359">Copy ID</button>
+              </div>
+
+              <div>
+                <p class="edu-info-label">What I Learned</p>
+                <p class="edu-about">Learned AI agent architecture, prompt engineering, and Large Language Model (LLM) applications, plus autonomous workflows, tool integration, Retrieval-Augmented Generation (RAG), and responsible AI practices.</p>
+              </div>
+
+              <div>
+                <p class="edu-info-label">Credential &amp; Focus</p>
+                <div class="edu-chip-row">
+                  <span class="edu-chip">ID: ALM-COURSE_3946359</span>
+                  <span class="edu-chip">AI Agents</span>
+                  <span class="edu-chip">Prompt Engineering</span>
+                  <span class="edu-chip">RAG &amp; LLMs</span>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Selector (3 Clean Options) -->
+          <div class="edu-picker-col">
+            <button type="button" class="edu-picker-btn is-active" data-edu-pick="0">
+              <span class="edu-pick-ico"><img src="assets/vsbec-crest.png" alt="VSBEC" /></span>
+              <span>
+                <strong>B.Tech AI &amp; DS</strong>
+                <small>VSB Engineering College · 2022–2026</small>
+              </span>
+            </button>
+
+            <button type="button" class="edu-picker-btn" data-edu-pick="1">
+              <span class="edu-pick-ico"><img src="assets/svm-rasipuram-logo.png" alt="SVM Rasipuram" /></span>
+              <span>
+                <strong>Higher Secondary</strong>
+                <small>Sri Vidya Mandir, Rasipuram · 2020–2022</small>
+              </span>
+            </button>
+
+            <button type="button" class="edu-picker-btn" data-edu-pick="2">
+              <span class="edu-pick-ico" aria-hidden="true">
+                <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><rect x="6" y="14" width="52" height="36" rx="8" fill="#0F62FE"/><text x="32" y="38" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="18" letter-spacing="1.5" fill="#fff">IBM</text></svg>
+              </span>
+              <span>
+                <strong>IBM AI Agent Cert</strong>
+                <small>SkillsBuild · Issued Jun 2026</small>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Core Strengths (Borderless — NO outer box, NO Languages box) -->
+        <div class="edu-strengths-open">
+          <span class="edu-info-label">Core Strengths</span>
+          <div class="tech-chip-row" style="margin-top:8px;">
+            <span class="tech-chip" data-icon="problem"><span class="dot" style="background:#FACC15"></span>Problem Solving</span>
+            <span class="tech-chip" data-icon="analytics"><span class="dot" style="background:#6366F1"></span>Analytical Thinking</span>
+            <span class="tech-chip" data-icon="comm"><span class="dot" style="background:#10B981"></span>Communication</span>
+            <span class="tech-chip" data-icon="team"><span class="dot" style="background:#3B82F6"></span>Team Collaboration</span>
+          </div>
+        </div>
+
+        <footer class="site-footer">
+          © 2026 SS Santhosh · Namakkal, Tamil Nadu, India
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightweight Modal (Larger Photo View / Work With Me) -->
+  <div class="modal-backdrop" id="modal-backdrop" hidden>
+    <div class="modal-card" id="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-header">
+        <div>
+          <p class="drawer-eyebrow" id="modal-eyebrow">Preview</p>
+          <h2 class="drawer-title" id="modal-title">Title</h2>
+        </div>
+        <button type="button" class="drawer-close" id="modal-close" aria-label="Close dialog">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="script.js?v=12"></script>
+</body>
+</html>
