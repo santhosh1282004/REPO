@@ -14,7 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css?v=11" />
+  <link rel="stylesheet" href="css/styles.css?v=15" />
 </head>
 <body>
   <!-- =================================================================
@@ -49,6 +49,7 @@
         alt="Portrait photo of SS Santhosh"
         width="148"
         height="148"
+        decoding="async"
       />
     </button>
   </div>
@@ -73,15 +74,6 @@
         </svg>
       </span>
       <span>Experience</span>
-    </a>
-
-    <a href="#freelancing" class="nav-pill" data-sec="freelancing">
-      <span class="nav-icon" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 16.8l-6.2 4.5 2.4-7.4L2 9.4h7.6L12 2Z" />
-        </svg>
-      </span>
-      <span>Freelancing</span>
     </a>
 
     <a href="#projects" class="nav-pill" data-sec="projects">
@@ -256,7 +248,7 @@
             <div class="exp-cursor-glow" aria-hidden="true"></div>
             <div class="exp-row-head">
               <div class="exp-logo is-real" title="Maaya Software Solutions">
-                <img src="assets/maaya-icon.png" alt="Maaya Software Solutions official logo" />
+                <img src="assets/maaya-icon.png" alt="Maaya Software Solutions official logo" loading="lazy" decoding="async" />
               </div>
               <div class="exp-head-main">
                 <span class="card-tag is-orange"><span class="exp-live-dot" aria-hidden="true"></span>Currently Working · Nov 2026 – Present</span>
@@ -294,7 +286,7 @@
             <div class="exp-cursor-glow" aria-hidden="true"></div>
             <div class="exp-row-head">
               <div class="exp-logo is-alt is-real" title="ES EthicSecur SofTec">
-                <img src="assets/ethicsecur-logo.png" alt="ES EthicSecur SofTec official logo" />
+                <img src="assets/ethicsecur-logo.png" alt="ES EthicSecur SofTec official logo" loading="lazy" decoding="async" />
               </div>
               <div class="exp-head-main">
                 <span class="card-tag">May – Oct 2026 · Internship</span>
@@ -327,166 +319,89 @@
       </div>
     </section>
 
-    <!-- ===================== SECTION 03: FREELANCING ===================== -->
-    <section class="content-section" id="freelancing" data-section aria-label="Freelancing">
-      <div class="section-inner">
+    <!-- ===================== SECTION 03: PROJECTS ===================== -->
+    <section class="content-section proj-section" id="projects" data-section aria-label="Projects">
+      <div class="section-inner proj-inner proj-anim-stage" id="proj-stage">
         <div class="sec-head-row">
           <h2 class="sec-title">
-            <span class="ln">02</span><span class="bracket">&lt;</span> <span class="ac">Freelancing</span> <span class="bracket">&gt;</span>
+            <span class="ln">02</span><span class="bracket">&lt;</span> <span class="ac">Projects</span> <span class="bracket">&gt;</span>
           </h2>
-          <span class="card-tag is-orange"><span class="exp-live-dot" aria-hidden="true"></span>Available for Work</span>
+          <button type="button" class="proj-spin-btn" id="proj-spin-btn">Spin Next →</button>
         </div>
 
-        <div class="grid-3">
-          <article class="info-card">
-            <span class="card-tag is-purple">Service 01</span>
-            <h3 class="card-heading">AI Agents &amp; RAG Chatbots</h3>
-            <p class="card-copy">Custom document Q&amp;A systems, MongoDB natural-language chatbots, and LangChain / LangGraph agent workflows.</p>
+        <!-- 3D Carousel Wheel (ONLY 3 Projects — GenAI WebMind, Blood Report AI, LLM-to-MongoDB) -->
+        <div class="wheel-stage" id="wheel-stage" role="region" aria-label="Projects 3D carousel">
+          <article class="wheel-card is-purple" data-wheel-idx="0">
+            <div>
+              <span class="card-tag is-purple">Personal Project · GenAI / RAG</span>
+              <code class="wheel-flow">URL → Chunk → FAISS → RAG</code>
+              <h3 class="wheel-title">GenAI WebMind Agent</h3>
+              <p class="wheel-copy">Extracts webpage content, splits text into chunks, stores vector embeddings in FAISS, and answers questions with source URLs through a LangChain RAG pipeline.</p>
+            </div>
+            <div class="wheel-foot">
+              <div class="tech-chip-row" style="margin-top:0;">
+                <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
+                <span class="tech-chip" data-icon="streamlit"><span class="dot" style="background:#FF4B4B"></span>Streamlit</span>
+                <span class="tech-chip" data-icon="langchain"><span class="dot" style="background:#10B981"></span>LangChain</span>
+                <span class="tech-chip" data-icon="faiss"><span class="dot" style="background:#0668E1"></span>FAISS</span>
+              </div>
+              <a class="outline-btn wheel-gh-btn" href="https://github.com/santhosh1282004/GenAI-WebMind-Agent" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
           </article>
 
-          <article class="info-card">
-            <span class="card-tag is-green">Service 02</span>
-            <h3 class="card-heading">Backend APIs &amp; Databases</h3>
-            <p class="card-copy">Clean Flask REST APIs, PostgreSQL schema design, MongoDB integration, Docker packaging, and AWS EC2/RDS/S3 setup.</p>
+          <article class="wheel-card is-green" data-wheel-idx="1">
+            <div>
+              <span class="card-tag is-green">Personal Project · Healthcare AI</span>
+              <code class="wheel-flow">PDF → PyMuPDF → Markers → Diet Tips</code>
+              <h3 class="wheel-title">Health Recommendations AI Using Blood Reports</h3>
+              <p class="wheel-copy">Extracts lab markers (hemoglobin, RBC, WBC, platelets, glucose, thyroid, vitamins) from PDFs, spots potential deficiencies, and suggests plain Indian diet guidance.</p>
+            </div>
+            <div class="wheel-foot">
+              <div class="tech-chip-row" style="margin-top:0;">
+                <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
+                <span class="tech-chip" data-icon="flask"><span class="dot" style="background:#181A20"></span>Flask</span>
+                <span class="tech-chip" data-icon="pymupdf"><span class="dot" style="background:#475569"></span>PyMuPDF</span>
+                <span class="tech-chip" data-icon="langchain"><span class="dot" style="background:#10B981"></span>LangChain</span>
+              </div>
+              <a class="outline-btn wheel-gh-btn" href="https://github.com/santhosh1282004/health-recommendations-AI-using-blood-reports" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+            </div>
           </article>
 
-          <article class="info-card">
-            <span class="card-tag">Service 03</span>
-            <h3 class="card-heading">Computer Vision &amp; OCR</h3>
-            <p class="card-copy">Object and license-plate detection with YOLO, PaddleOCR text extraction, and automated PDF parsing pipelines.</p>
+          <article class="wheel-card is-sky" data-wheel-idx="2">
+            <div>
+              <span class="card-tag is-orange">Internship Build · ES EthicSecur</span>
+              <code class="wheel-flow">Question → LangGraph → MongoDB</code>
+              <h3 class="wheel-title">LLM-Powered Database Query Chatbot</h3>
+              <p class="wheel-copy">Converts plain natural-language questions into MongoDB retrieval queries by connecting LangGraph workflows with Python backend services and MongoDB.</p>
+            </div>
+            <div class="wheel-foot">
+              <div class="tech-chip-row" style="margin-top:0;">
+                <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
+                <span class="tech-chip" data-icon="langgraph"><span class="dot" style="background:#4F46E5"></span>LangGraph</span>
+                <span class="tech-chip" data-icon="mongodb"><span class="dot" style="background:#47A248"></span>MongoDB</span>
+              </div>
+            </div>
           </article>
         </div>
 
-        <div class="grid-2">
-          <article class="info-card is-placeholder">
-            <span class="card-tag is-orange">Client Slot 01</span>
-            <h3 class="card-heading">Add Your Freelance Project</h3>
-            <p class="card-copy">Ready for your real client build: goal, solution, tech stack, outcome, and live or repo link.</p>
-          </article>
-          <article class="info-card is-placeholder">
-            <span class="card-tag is-orange">Client Slot 02</span>
-            <h3 class="card-heading">Add Your Freelance Project</h3>
-            <p class="card-copy">Ready for a second client project, testimonial quote, or screenshot once shared.</p>
-          </article>
-        </div>
-
-        <article class="info-card is-accent freelance-banner">
-          <div>
-            <h3 class="card-heading" style="margin-top:0;">Step 1: Share Idea → Step 2: Build Demo → Step 3: Ship</h3>
-            <p class="card-copy">Reach out directly at <strong>san1282004@gmail.com</strong> or <strong>+91 6379487724</strong>.</p>
+        <div class="wheel-nav" aria-label="Carousel controls">
+          <button type="button" class="wheel-round-btn" id="wheel-prev" aria-label="Previous project">‹</button>
+          <div class="wheel-dots" id="wheel-dots">
+            <button type="button" class="wheel-dot is-on" data-wheel-dot="0" aria-label="Show GenAI WebMind Agent"></button>
+            <button type="button" class="wheel-dot" data-wheel-dot="1" aria-label="Show Blood Report Health AI"></button>
+            <button type="button" class="wheel-dot" data-wheel-dot="2" aria-label="Show LLM-Powered Database Query Chatbot"></button>
           </div>
-          <div class="card-actions" style="margin-top:0;">
-            <a class="solid-btn" href="mailto:san1282004@gmail.com">Email Me →</a>
-            <button class="outline-btn" type="button" data-inline-copy="san1282004@gmail.com">Copy Email</button>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- ===================== SECTION 04: PROJECTS ===================== -->
-    <section class="content-section" id="projects" data-section aria-label="Projects">
-      <div class="section-inner">
-        <h2 class="sec-title">
-          <span class="ln">03</span><span class="bracket">&lt;</span> <span class="ac">Projects</span> <span class="bracket">&gt;</span>
-        </h2>
-
-        <div class="filter-bar" role="group" aria-label="Filter projects by category">
-          <button type="button" class="filter-pill is-active" data-project-filter="all">All (4)</button>
-          <button type="button" class="filter-pill" data-project-filter="genai">Gen AI &amp; RAG</button>
-          <button type="button" class="filter-pill" data-project-filter="health">Healthcare AI</button>
-          <button type="button" class="filter-pill" data-project-filter="cv">Computer Vision</button>
-        </div>
-
-        <div class="grid-2">
-          <article class="info-card project-card" data-project-cat="genai">
-            <span class="card-tag is-purple">Personal Project · GenAI / RAG</span>
-            <div class="project-preview bg-indigo">
-              <code>URL → Chunk → FAISS → RAG</code>
-              <strong>GenAI WebMind Agent</strong>
-            </div>
-            <h3 class="card-heading">GenAI WebMind Agent</h3>
-            <ul class="bullet-list">
-              <li>Generative AI web-content Q&amp;A built with Streamlit, LangChain, and FAISS.</li>
-              <li>Chunked webpage content, stored vector embeddings, and returned answers with source URLs.</li>
-            </ul>
-            <div class="tech-chip-row">
-              <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
-              <span class="tech-chip" data-icon="streamlit"><span class="dot" style="background:#FF4B4B"></span>Streamlit</span>
-              <span class="tech-chip" data-icon="langchain"><span class="dot" style="background:#10B981"></span>LangChain</span>
-              <span class="tech-chip" data-icon="faiss"><span class="dot" style="background:#0668E1"></span>FAISS</span>
-            </div>
-            <div class="card-actions">
-              <a class="outline-btn" href="https://github.com/santhosh1282004/GenAI-WebMind-Agent" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-            </div>
-          </article>
-
-          <article class="info-card project-card" data-project-cat="health genai">
-            <span class="card-tag is-green">Personal Project · Healthcare AI</span>
-            <div class="project-preview bg-teal">
-              <code>PDF → Regex / PyMuPDF → Insights</code>
-              <strong>Blood Report Health AI</strong>
-            </div>
-            <h3 class="card-heading">Health Recommendations AI Using Blood Reports</h3>
-            <ul class="bullet-list">
-              <li>Extracts lab markers (hemoglobin, RBC, WBC, platelets, glucose, thyroid, vitamins) from PDFs.</li>
-              <li>Generates plain health summaries, spots deficiencies, and suggests Indian diet tips.</li>
-            </ul>
-            <div class="tech-chip-row">
-              <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
-              <span class="tech-chip" data-icon="flask"><span class="dot" style="background:#181A20"></span>Flask</span>
-              <span class="tech-chip" data-icon="pymupdf"><span class="dot" style="background:#475569"></span>PyMuPDF</span>
-              <span class="tech-chip" data-icon="langchain"><span class="dot" style="background:#10B981"></span>LangChain</span>
-            </div>
-            <div class="card-actions">
-              <a class="outline-btn" href="https://github.com/santhosh1282004/health-recommendations-AI-using-blood-reports" target="_blank" rel="noopener noreferrer">View on GitHub →</a>
-            </div>
-          </article>
-
-          <article class="info-card project-card" data-project-cat="cv">
-            <span class="card-tag">Internship Build · ES EthicSecur</span>
-            <div class="project-preview bg-amber">
-              <code>Frame → YOLO → PaddleOCR → Plate</code>
-              <strong>ANPR Plate Recognition System</strong>
-            </div>
-            <h3 class="card-heading">Automatic Number Plate Recognition (ANPR)</h3>
-            <ul class="bullet-list">
-              <li>YOLO vehicle and license-plate detection paired with PaddleOCR cleaning pipelines.</li>
-              <li>Integrated into reliable backend processing workflows.</li>
-            </ul>
-            <div class="tech-chip-row">
-              <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
-              <span class="tech-chip" data-icon="yolo"><span class="dot" style="background:#1D4ED8"></span>YOLO</span>
-              <span class="tech-chip" data-icon="ocr"><span class="dot" style="background:#2932E1"></span>PaddleOCR</span>
-            </div>
-          </article>
-
-          <article class="info-card project-card" data-project-cat="genai">
-            <span class="card-tag is-orange">Internship Build · ES EthicSecur</span>
-            <div class="project-preview bg-sky">
-              <code>Question → LangGraph → MongoDB</code>
-              <strong>LLM-to-MongoDB Chatbot</strong>
-            </div>
-            <h3 class="card-heading">LLM-Powered Database Query Chatbot</h3>
-            <ul class="bullet-list">
-              <li>Converts plain natural-language questions into MongoDB retrieval queries.</li>
-              <li>Connects LangGraph workflows with Python backend services and MongoDB.</li>
-            </ul>
-            <div class="tech-chip-row">
-              <span class="tech-chip" data-icon="python"><span class="dot" style="background:#3776AB"></span>Python</span>
-              <span class="tech-chip" data-icon="langgraph"><span class="dot" style="background:#4F46E5"></span>LangGraph</span>
-              <span class="tech-chip" data-icon="mongodb"><span class="dot" style="background:#47A248"></span>MongoDB</span>
-            </div>
-          </article>
+          <button type="button" class="wheel-round-btn" id="wheel-next" aria-label="Next project">›</button>
         </div>
       </div>
     </section>
 
-    <!-- ===================== SECTION 05: SKILLS ===================== -->
+    <!-- ===================== SECTION 04: SKILLS ===================== -->
     <section class="content-section skills-section" id="skills" data-section aria-label="Skills">
       <div class="section-inner skills-inner skills-anim-stage" id="skills-stage">
         <div class="sec-head-row skills-head">
           <h2 class="sec-title">
-            <span class="ln">04</span><span class="bracket">&lt;</span> <span class="ac">Skills</span> <span class="bracket">&gt;</span>
+            <span class="ln">03</span><span class="bracket">&lt;</span> <span class="ac">Skills</span> <span class="bracket">&gt;</span>
           </h2>
           <button type="button" class="skills-reset-btn" id="skills-reset-btn" hidden>
             ↺ Reset
@@ -520,12 +435,12 @@
       </div>
     </section>
 
-    <!-- ===================== SECTION 06: EDUCATION ===================== -->
+    <!-- ===================== SECTION 05: EDUCATION ===================== -->
     <section class="content-section edu-section" id="education" data-section aria-label="Education">
       <div class="section-inner edu-inner edu-anim-stage" id="edu-stage">
         <div class="sec-head-row">
           <h2 class="sec-title">
-            <span class="ln">05</span><span class="bracket">&lt;</span> <span class="ac">Education</span> <span class="bracket">&gt;</span>
+            <span class="ln">04</span><span class="bracket">&lt;</span> <span class="ac">Education</span> <span class="bracket">&gt;</span>
           </h2>
           <button type="button" class="edu-swap-btn" id="edu-swap-btn">⇄ Swap Cards</button>
         </div>
@@ -537,7 +452,7 @@
             <article class="edu-card is-college is-front" id="edu-card-0" data-edu-card="0">
               <div class="edu-card-top">
                 <div class="edu-inst-logo" title="V.S.B. Engineering College official crest">
-                  <img src="assets/vsbec-crest.png" alt="V.S.B. Engineering College, Karur official crest" />
+                  <img src="assets/vsbec-crest.png" alt="V.S.B. Engineering College, Karur official crest" loading="lazy" decoding="async" />
                 </div>
                 <div class="edu-head-main">
                   <div class="edu-tag-row">
@@ -574,7 +489,7 @@
             <article class="edu-card is-school is-back-1" id="edu-card-1" data-edu-card="1">
               <div class="edu-card-top">
                 <div class="edu-inst-logo" title="Sri Vidya Mandir Matric HSS, Rasipuram official emblem">
-                  <img src="assets/svm-rasipuram-logo.png" alt="Sri Vidya Mandir Matriculation Higher Secondary School, Rasipuram official logo" />
+                  <img src="assets/svm-rasipuram-logo.png" alt="Sri Vidya Mandir Matriculation Higher Secondary School, Rasipuram official logo" loading="lazy" decoding="async" />
                 </div>
                 <div class="edu-head-main">
                   <div class="edu-tag-row">
@@ -642,7 +557,7 @@
           <!-- Right Selector (3 Clean Options) -->
           <div class="edu-picker-col">
             <button type="button" class="edu-picker-btn is-active" data-edu-pick="0">
-              <span class="edu-pick-ico"><img src="assets/vsbec-crest.png" alt="VSBEC" /></span>
+              <span class="edu-pick-ico"><img src="assets/vsbec-crest.png" alt="VSBEC" loading="lazy" decoding="async" /></span>
               <span>
                 <strong>B.Tech AI &amp; DS</strong>
                 <small>VSB Engineering College · 2022–2026</small>
@@ -650,7 +565,7 @@
             </button>
 
             <button type="button" class="edu-picker-btn" data-edu-pick="1">
-              <span class="edu-pick-ico"><img src="assets/svm-rasipuram-logo.png" alt="SVM Rasipuram" /></span>
+              <span class="edu-pick-ico"><img src="assets/svm-rasipuram-logo.png" alt="SVM Rasipuram" loading="lazy" decoding="async" /></span>
               <span>
                 <strong>Higher Secondary</strong>
                 <small>Sri Vidya Mandir, Rasipuram · 2020–2022</small>
@@ -680,6 +595,41 @@
           </div>
         </div>
 
+        <!-- Closing Editorial Banner: Photo + Instagram, LinkedIn, GitHub + Work with me -->
+        <div class="edu-finale-banner">
+          <div class="edu-finale-left">
+            <div class="edu-finale-avatar">
+              <img src="assets/profile-crop.jpg" alt="SS Santhosh" loading="lazy" decoding="async" />
+            </div>
+            <div>
+              <h3 class="edu-finale-title">Let's build something smart.</h3>
+              <p class="edu-finale-sub">SS Santhosh · Software Developer &amp; AI Engineer · Namakkal, TN</p>
+            </div>
+          </div>
+
+          <div class="edu-finale-actions">
+            <a class="finale-soc" href="https://www.instagram.com/santhosh_senthilkumar_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram — @santhosh_senthilkumar_">
+              <span class="finale-soc-ico is-ig" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+              </span>
+              Instagram
+            </a>
+            <a class="finale-soc" href="https://www.linkedin.com/in/ss-santhosh" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn — ss-santhosh">
+              <span class="finale-soc-ico is-li" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5.2 3.5A2.2 2.2 0 1 0 5.2 8a2.2 2.2 0 0 0 0-4.4ZM3.3 9.7h3.8v10.8H3.3V9.7Zm6.3 0h3.6v1.5h.1c.5-.9 1.7-1.9 3.6-1.9 3.8 0 4.5 2.5 4.5 5.8v5.4h-3.8v-4.8c0-1.1 0-2.6-1.6-2.6s-1.8 1.2-1.8 2.5v4.9H9.6V9.7Z"/></svg>
+              </span>
+              LinkedIn
+            </a>
+            <a class="finale-soc" href="https://github.com/santhosh1282004" target="_blank" rel="noopener noreferrer" aria-label="GitHub — santhosh1282004">
+              <span class="finale-soc-ico is-gh" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.3a9.8 9.8 0 0 0-3.1 19.1c.5.1.7-.2.7-.5v-1.8c-2.7.6-3.3-1.2-3.3-1.2-.4-1.1-1.1-1.4-1.1-1.4-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.5 2.4 1.1 2.9.8.1-.7.3-1.1.6-1.4-2.2-.2-4.5-1.1-4.5-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.3 4.7-4.5 4.9.4.3.7.9.7 1.9v2.8c0 .3.2.6.7.5A9.8 9.8 0 0 0 12 2.3Z"/></svg>
+              </span>
+              GitHub
+            </a>
+            <button type="button" class="solid-btn finale-cta" id="footer-contact-btn">Work with me →</button>
+          </div>
+        </div>
+
         <footer class="site-footer">
           © 2026 SS Santhosh · Namakkal, Tamil Nadu, India
         </footer>
@@ -703,6 +653,9 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-  <script src="script.js?v=12"></script>
+  <script src="js/data.js?v=15" defer></script>
+  <script src="js/main.js?v=15" defer></script>
+  <script src="js/sections.js?v=15" defer></script>
+  <script src="js/physics.js?v=15" defer></script>
 </body>
 </html>
