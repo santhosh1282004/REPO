@@ -31,6 +31,32 @@
   let dragOffsetX = 0;
   let dragOffsetY = 0;
 
+  function measureObstacles(rect = homeSection.getBoundingClientRect()) {
+    const toLocal = (el, pad = 10, radius = 20) => {
+      if (!el) return null;
+      const r = el.getBoundingClientRect();
+      return {
+        left: r.left - rect.left - pad,
+        right: r.right - rect.left + pad,
+        top: r.top - rect.top - pad,
+        bottom: r.bottom - rect.top + pad,
+        radius
+      };
+    };
+
+    const pillObs = Array.from(document.querySelectorAll(".fixed-nav .nav-pill")).map((el) =>
+      toLocal(el, 6, 18)
+    );
+    obstacles = [
+      toLocal(document.getElementById("avatar-zone"), 8, 86),
+      ...pillObs,
+      toLocal(document.getElementById("social-zone"), 8, 16),
+      toLocal(document.getElementById("contact-btn"), 12, 24),
+      toLocal(document.getElementById("hero-card-zone"), 20, 28),
+      toLocal(document.getElementById("interaction-cue"), 6, 16)
+    ].filter(Boolean);
+  }
+
   function measureHome() {
     const rect = homeSection.getBoundingClientRect();
     stageW = rect.width;
@@ -39,32 +65,7 @@
     rippleCanvas.width = Math.max(1, Math.round(stageW * dpr));
     rippleCanvas.height = Math.max(1, Math.round(stageH * dpr));
     rCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const toLocal = (el, pad = 10, radius = 20, isFixed = false) => {
-      if (!el) return null;
-      const r = el.getBoundingClientRect();
-      const ox = isFixed ? 0 : rect.left;
-      const oy = isFixed ? 0 : rect.top;
-      return {
-        left: r.left - ox - pad,
-        right: r.right - ox + pad,
-        top: r.top - oy - pad,
-        bottom: r.bottom - oy + pad,
-        radius
-      };
-    };
-
-    const pillObs = Array.from(document.querySelectorAll(".fixed-nav .nav-pill")).map((el) =>
-      toLocal(el, 6, 18, true)
-    );
-    obstacles = [
-      toLocal(document.getElementById("avatar-zone"), 8, 86, true),
-      ...pillObs,
-      toLocal(document.getElementById("social-zone"), 8, 16, true),
-      toLocal(document.getElementById("contact-btn"), 12, 24, true),
-      toLocal(document.getElementById("hero-card-zone"), 20, 28, false),
-      toLocal(document.getElementById("interaction-cue"), 6, 16, false)
-    ].filter(Boolean);
+    measureObstacles(rect);
   }
 
   function getOrbRadius() {
@@ -411,6 +412,7 @@
   const visObs = new IntersectionObserver(
     (entries) => {
       isHomeVisible = entries[0].isIntersecting;
+      if (isHomeVisible) measureObstacles();
       syncLoop();
     },
     { rootMargin: "80px 0px" }
@@ -424,7 +426,16 @@
     resizeTimer = setTimeout(relaxOrbs, 100);
   }, { passive: true });
 
-  window.addEventListener("scroll", () => { tooltip.hidden = true; }, { passive: true });
+  let scrollMeasureQueued = false;
+  window.addEventListener("scroll", () => {
+    tooltip.hidden = true;
+    if (!isHomeVisible || scrollMeasureQueued) return;
+    scrollMeasureQueued = true;
+    requestAnimationFrame(() => {
+      scrollMeasureQueued = false;
+      if (isHomeVisible) measureObstacles();
+    });
+  }, { passive: true });
 
   initOrbs();
   syncLoop();
