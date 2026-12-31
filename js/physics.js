@@ -52,8 +52,7 @@
       ...pillObs,
       toLocal(document.getElementById("social-zone"), 8, 16),
       toLocal(document.getElementById("contact-btn"), 12, 24),
-      toLocal(document.getElementById("hero-card-zone"), 20, 28),
-      toLocal(document.getElementById("interaction-cue"), 6, 16)
+      toLocal(document.getElementById("hero-card-zone"), 20, 28)
     ].filter(Boolean);
   }
 

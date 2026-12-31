@@ -627,29 +627,6 @@ a {
   text-align: center;
 }
 
-.interaction-cue {
-  margin: 16px 0 0;
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 5px 13px;
-  border-radius: 999px;
-  background: #f7f8fa;
-  border: 1px solid #eceef2;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--ink-muted);
-  pointer-events: auto;
-}
-
-.cue-dot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: #10b981;
-  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
-}
-
 .icon-tooltip {
   position: fixed;
   z-index: 60;
