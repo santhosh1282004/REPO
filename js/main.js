@@ -66,6 +66,7 @@ function closeModal() {
 
 function openModal(eyebrow, title, bodyHtml, options = {}) {
   modalCard.classList.toggle("is-split", Boolean(options.split));
+  modalCard.classList.toggle("is-wide", Boolean(options.wide));
   modalEyebrow.textContent = eyebrow;
   modalTitle.textContent = title;
   modalBody.innerHTML = bodyHtml;
